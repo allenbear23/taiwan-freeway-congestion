@@ -221,8 +221,10 @@ def build_report(out_dir: Path, root: Path, summary: dict, metrics: dict,
                  "「國道5號」全為 0、「雪隧」僅少數天非零，故搜尋焦慮指數主要由「高乘載／天氣」構成，"
                  f"本次 train 標準差為 {anxiety_std if anxiety_std is not None else '不可用'}。")
     lines.append("- 研究範圍僅限國道：不推論省道（台9線）或市區道路；國2 因無 M05A eTag 資料不納入推論。")
-    lines.append(f"- {summary['split']['test_years']} 測試面板僅至 11 月 23 日，未覆蓋全年；"
-                 f"指標是該 {summary['split']['n_test_days']} 天、3 走廊、96 時段的加權結果。")
+    lines.append(f"- {summary['split']['test_years']} 測試面板日期範圍 "
+                 f"{summary['panel']['date_min']} 至 {summary['panel']['date_max']}；"
+                 f"指標是該 {summary['split']['n_test_days']} 天、3 走廊、96 時段的加權結果，"
+                 f"未覆蓋全年者請見前瞻驗證章節。")
     lines.append("- Brier 採多分類 one-hot 與 predict_proba 的四類平方誤差加總（未除以類別數），"
                  "取值範圍 0–2；P90 覆蓋率以真實旅行時間 ≤ P90 預測的比例計算。")
     lines.append("- LightGBM 的非確定性來源已固定 random_state=42，但不同硬體仍可能有微小數值差異。")
@@ -379,6 +381,9 @@ def main(argv=None) -> None:
     pd.DataFrame(long_rows).to_csv(out_dir / "ablation_metrics.csv", index=False,
                                    encoding="utf-8-sig")
 
+    # 預測檔名跟著測試年份走（2026 前瞻驗證時為 predictions_2026.csv），
+    # 而非寫死 predictions_2025.csv。
+    test_tag = split["test_years"]
     base_pred = pd.DataFrame({
         "date": test["date"].dt.strftime("%Y-%m-%d"),
         "corridor_id": test["corridor_id"],
@@ -392,7 +397,7 @@ def main(argv=None) -> None:
     primary["p90"] = pred_c["p90"]
     for cls in CLASS_LABELS:
         primary[f"prob_class_{cls}"] = pred_c["proba"][:, cls]
-    primary.to_csv(out_dir / "predictions_2025.csv", index=False, encoding="utf-8-sig")
+    primary.to_csv(out_dir / f"predictions_{test_tag}.csv", index=False, encoding="utf-8-sig")
 
     all_rows = []
     for model in ("A", "B", "C"):
@@ -405,7 +410,7 @@ def main(argv=None) -> None:
             part[f"prob_class_{cls}"] = results[model]["proba"][:, cls]
         all_rows.append(part)
     pd.concat(all_rows, ignore_index=True).to_csv(
-        out_dir / "predictions_2025_all_models.csv", index=False, encoding="utf-8-sig")
+        out_dir / f"predictions_{test_tag}_all_models.csv", index=False, encoding="utf-8-sig")
 
     importance_rows = []
     tasks = [("classification", pred_c["clf"].booster_),
@@ -460,8 +465,8 @@ def main(argv=None) -> None:
         ],
         "predictions_file_model": "C",
         "output_files": [
-            "ablation_metrics.csv", "ablation_report.md", "predictions_2025.csv",
-            "predictions_2025_all_models.csv", "feature_importance.csv",
+            "ablation_metrics.csv", "ablation_report.md", f"predictions_{test_tag}.csv",
+            f"predictions_{test_tag}_all_models.csv", "feature_importance.csv",
             "confusion_matrix_model_C.csv", "summary.json",
         ],
     }

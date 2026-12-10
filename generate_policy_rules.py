@@ -35,7 +35,7 @@ except Exception:  # noqa: BLE001
 
 from config import EXTERNAL, HOLIDAY_EVENTS  # noqa: E402
 
-YEARS = (2023, 2024, 2025)
+YEARS = (2023, 2024, 2025, 2026)  # 2026 沿用同一套規則重建（仍非官方逐日公告，見檔頭聲明）
 OUTPUT = EXTERNAL / "policy" / "holiday_controls.csv"
 FREE_TOLL_CORRIDORS = ("N5_SB", "N5_NB", "N1_SB")
 

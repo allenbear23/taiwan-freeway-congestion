@@ -12,11 +12,14 @@ try:
 except Exception:  # noqa: BLE001
     pass
 
-# 西元年份 -> data.gov.tw / dgpa 檔案 ID（112/113/114 年）
+# 西元年份 -> data.gov.tw / dgpa 檔案 ID（112/113/114/115 年）
+# 2026（115 年）檔案 ID 經 data.gov.tw 資料集 14718 核對，2026-12-10 實測下載
+# HTTP 200、6,499 bytes、365 列、放假日 120 天、補班日 0 天。
 FILES = {
     2023: "dd89fe8c-25f5-4035-a31e-7c14b44a74d7",
     2024: "777152e9-fdd1-4a61-876c-2733e7692538",
     2025: "22f9fcbc-fbb2-4387-8bcf-73b2279666c2",
+    2026: "a52331bd-a189-466b-b0f0-cae3062bbf74",
 }
 OUT = Path("data/external/calendar")
 

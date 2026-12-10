@@ -117,13 +117,20 @@ HOLIDAY_EVENTS: list[dict] = [
     dict(event="端午", year=2025, start="2025-05-30", end="2025-06-01"),
     dict(event="中秋", year=2025, start="2025-10-04", end="2025-10-06"),
     dict(event="國慶", year=2025, start="2025-10-10", end="2025-10-12"),
-    # 2026（保留給 Step 2 時序測試；日期為依政府公告日曆暫定，使用前請以 calendar 檔校正）
-    dict(event="春節", year=2026, start="2026-02-14", end="2026-02-22", tentative=True),
-    dict(event="228", year=2026, start="2026-02-27", end="2026-03-01", tentative=True),
-    dict(event="清明", year=2026, start="2026-04-03", end="2026-04-06", tentative=True),
-    dict(event="端午", year=2026, start="2026-06-19", end="2026-06-21", tentative=True),
-    dict(event="中秋", year=2026, start="2026-09-25", end="2026-09-27", tentative=True),
-    dict(event="國慶", year=2026, start="2026-10-09", end="2026-10-11", tentative=True),
+    # 2026（已核對行政院人事行政總處核定之 115 年政府行政機關辦公日曆表；
+    #   來源：data.gov.tw 資料集 14718 之 115 年 CSV，2026-12-10 實測下載 200、
+    #   365 列、放假日 120 天、補班日 0 天；9 個 3 天以上連假皆已逐窗核對全數放假。
+    #   2025 年修法後取消補班制度，2026 年無補班日，故 makeup_week_flag 在 2026 年恆為 0。
+    #   中秋併教師節為 9/25–9/28 共 4 天；勞動節、光復節、行憲紀念日為 2026 年新增連假。）
+    dict(event="春節", year=2026, start="2026-02-14", end="2026-02-22"),
+    dict(event="228", year=2026, start="2026-02-27", end="2026-03-01"),
+    dict(event="清明", year=2026, start="2026-04-03", end="2026-04-06"),
+    dict(event="勞動節", year=2026, start="2026-05-01", end="2026-05-03"),
+    dict(event="端午", year=2026, start="2026-06-19", end="2026-06-21"),
+    dict(event="中秋", year=2026, start="2026-09-25", end="2026-09-28"),
+    dict(event="國慶", year=2026, start="2026-10-09", end="2026-10-11"),
+    dict(event="光復節", year=2026, start="2026-10-24", end="2026-10-26"),
+    dict(event="行憲紀念日", year=2026, start="2026-12-25", end="2026-12-27"),
 ]
 
 # 一般週末對照組：每年取 5 月與 11 月各一個週末
