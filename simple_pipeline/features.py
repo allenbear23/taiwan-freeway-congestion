@@ -144,7 +144,7 @@ def build_clean_calendar_table(start: str = "2021-01-01", end: str = "2027-12-31
         return (d in hol_set) or (d.weekday() >= 5)
 
     cny_eve, qm_day = {}, {}
-    for yr in range(2020, 2027):
+    for yr in range(2020, 2029):
         for d in pd.date_range(f"{yr}-01-15", f"{yr}-02-25"):
             l = Solar.fromYmd(d.year, d.month, d.day).getLunar()
             if l.getMonth() == 1 and l.getDay() == 1:
