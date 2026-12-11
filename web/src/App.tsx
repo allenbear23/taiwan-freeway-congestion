@@ -121,9 +121,9 @@ export default function App() {
 
   useEffect(() => {
     Promise.all([
-      fetch("/data/meta.json").then((r) => r.json()),
-      fetch("/data/holidays_2026_2027.json").then((r) => r.json()),
-      fetch("/data/verify_2026.json").then((r) => r.json()),
+      fetch("./data/meta.json").then((r) => r.json()),
+      fetch("./data/holidays_2026_2027.json").then((r) => r.json()),
+      fetch("./data/verify_2026.json").then((r) => r.json()),
     ]).then(([m, f, v]) => {
       setMeta(m);
       setForecasts(f);
