@@ -1,0 +1,28 @@
+name: Daily Forecast JSON Refresh
+
+on:
+  schedule:
+    # 05:30 Asia/Taipei (21:30 UTC) daily
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+jobs:
+  refresh-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal inference dependencies
+        run: pip install -q numpy pandas lightgbm joblib lunar-python
+      - name: Probe TDCS M05A connectivity
+        run: python scripts/sync_tdcs_latest.py
+      - name: Regenerate compact public forecast JSON
+        run: python scripts/export_public_json.py
+      - name: Commit updated JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/*.json
+          git diff --staged --quiet || (git commit -m "chore: refresh public forecast JSON" && git push)

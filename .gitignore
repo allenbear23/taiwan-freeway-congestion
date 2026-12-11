@@ -12,9 +12,11 @@ data/processed/
 !data/processed/interchange_ref.json
 data/external/
 
-# Remotion 依賴與影音產出（超過 GitHub 輕量標準）
+# Remotion 與公開靜態網站編譯產物
 video_remotion/node_modules/
 video_remotion/public/audio/
+web/node_modules/
+web/dist/
 outputs/simple_v1/*.mp4
 outputs/simple_v1/*_prev_*.png
 outputs/simple_v1/remotion_preview_*.png
