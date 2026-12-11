@@ -1,0 +1,17 @@
+depth=6 lr=0.05 iters=1000 es=50 best_iter=109 macro_f1_va=0.5243
+depth=8 lr=0.05 iters=1000 es=50 best_iter=104 macro_f1_va=0.5435
+depth=6 lr=0.03 iters=1500 es=80 best_iter=317 macro_f1_va=0.5327
+depth=6 lr=0.08 iters=800 es=40 best_iter=98 macro_f1_va=0.5259
+depth=5 lr=0.05 iters=1000 es=50 best_iter=254 macro_f1_va=0.5325
+
+Best clf: depth=8 lr=0.05 best_iter=104 macro_f1_va=0.5435
+Best reg: p50_iter=85 p90_iter=118
+
+Tuned best subset CatBoost (2025):
+  macro_f1: 0.5645
+  severe_recall: 0.7183
+  log_loss: 0.6324
+  brier: 0.3404
+  p50_mae: 3.9920
+  p90_coverage: 0.9147
+saved predictions_2025_catboost_subset.csv

@@ -1,0 +1,6 @@
+features=78 train=64512 test=30528
+CatBoost    : Accuracy=0.8514  MacroF1=0.5710  SevereRecall=0.8297
+LightGBM    : Accuracy=0.8930  MacroF1=0.5669  SevereRecall=0.6538
+XGBoost     : Accuracy=0.8905  MacroF1=0.5955  SevereRecall=0.7375
+Ensemble    : Accuracy=0.8892  MacroF1=0.5992  SevereRecall=0.7302
+saved ensemble_improved_metrics.json

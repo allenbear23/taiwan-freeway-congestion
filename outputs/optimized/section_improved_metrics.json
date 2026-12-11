@@ -1,0 +1,8 @@
+{
+  "accuracy": 0.81413,
+  "macro_f1": 0.36042752818725643,
+  "severe_recall": 0.7127933383800151,
+  "best_threshold": 0.1,
+  "best_sr_at_threshold": 0.9803179409538229,
+  "best_iter": 396
+}

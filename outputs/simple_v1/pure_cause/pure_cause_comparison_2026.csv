@@ -1,0 +1,21 @@
+﻿slice,model,mae_min,mape_pct
+OVERALL,Pure_Cause_Raw (0 hist),7.899,5.59
+OVERALL,Pure_Cause+FF30d (0 hist),6.716,4.69
+OVERALL,Residual_Model (wkd+causes),7.293,5.32
+OVERALL,Simple_V1 (with 3 hist),7.285,5.32
+HOLIDAY,Pure_Cause_Raw (0 hist),8.733,5.91
+HOLIDAY,Pure_Cause+FF30d (0 hist),7.689,5.08
+HOLIDAY,Residual_Model (wkd+causes),8.607,6.08
+HOLIDAY,Simple_V1 (with 3 hist),8.183,5.68
+NON_HOLIDAY,Pure_Cause_Raw (0 hist),7.164,5.31
+NON_HOLIDAY,Pure_Cause+FF30d (0 hist),5.86,4.35
+NON_HOLIDAY,Residual_Model (wkd+causes),6.137,4.66
+NON_HOLIDAY,Simple_V1 (with 3 hist),6.494,5.01
+WEST (N1+N3),Pure_Cause_Raw (0 hist),10.498,4.05
+WEST (N1+N3),Pure_Cause+FF30d (0 hist),8.849,3.31
+WEST (N1+N3),Residual_Model (wkd+causes),9.571,3.6
+WEST (N1+N3),Simple_V1 (with 3 hist),9.551,3.61
+N5 (雪隧),Pure_Cause_Raw (0 hist),2.7,8.67
+N5 (雪隧),Pure_Cause+FF30d (0 hist),2.45,7.47
+N5 (雪隧),Residual_Model (wkd+causes),2.738,8.76
+N5 (雪隧),Simple_V1 (with 3 hist),2.752,8.74

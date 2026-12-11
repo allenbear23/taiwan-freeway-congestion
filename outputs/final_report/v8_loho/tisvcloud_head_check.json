@@ -1,0 +1,10 @@
+{
+  "url": "https://tisvcloud.freeway.gov.tw/history/TDCS/M05A/M05A_20220205.tar.gz",
+  "reachable": false,
+  "status": null,
+  "content_length_bytes": null,
+  "content_length_mb": null,
+  "last_modified": null,
+  "elapsed_sec": 5.282,
+  "error": "URLError: <urlopen error _ssl.c:999: The handshake operation timed out>"
+}

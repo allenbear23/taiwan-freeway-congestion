@@ -1,0 +1,18 @@
+features=76 train=64512 test=30528
+
+=== Approach 1: Aggressive class weights ===
+  Severe Recall: 0.9573  Macro F1: 0.5203  Acc: 0.8285
+
+=== Approach 2: Threshold tuning ===
+  thresh=0.15: SevereRecall=0.9915 MacroF1=0.4647
+  thresh=0.20: SevereRecall=0.9847 MacroF1=0.4921
+  thresh=0.25: SevereRecall=0.9695 MacroF1=0.5134
+  thresh=0.30: SevereRecall=0.9530 MacroF1=0.5312
+  thresh=0.35: SevereRecall=0.9322 MacroF1=0.5437
+  thresh=0.40: SevereRecall=0.8999 MacroF1=0.5532
+  Best threshold: 0.15 -> SevereRecall=0.9915
+
+=== Approach 3: Two-stage classifier ===
+  Two-stage: SevereRecall=0.9524 MacroF1=0.4588 Acc=0.8329
+
+  BEST: threshold_0.15 with SevereRecall=0.9915

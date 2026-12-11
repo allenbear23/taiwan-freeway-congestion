@@ -1,0 +1,71 @@
+{
+  "panel_rows": 247104,
+  "panel_days": 429,
+  "corridors": [
+    "N1_NB",
+    "N1_SB",
+    "N3_NB",
+    "N3_SB",
+    "N5_NB",
+    "N5_SB"
+  ],
+  "date_min": "2021-06-22",
+  "date_max": "2026-11-22",
+  "n_features_total": 189,
+  "weather_ext": {
+    "TPE": "OK",
+    "NTP": "OK",
+    "TAY": "OK",
+    "HSC": "OK",
+    "YLP": "OK",
+    "SUA": "OK"
+  },
+  "weather_features": {
+    "tpe_precip_sum_d1": "OK",
+    "ntp_precip_sum_d1": "OK",
+    "tay_precip_sum_d1": "OK",
+    "hsc_precip_sum_d1": "OK",
+    "ylp_precip_sum_d1": "OK",
+    "sua_precip_sum_d1": "OK"
+  },
+  "trends_all": {
+    "main": "OK",
+    "extra": "OK"
+  },
+  "calendar": "PARTIAL: MANUAL_NEEDED:data/external/calendar/office_calendar_2026.csv",
+  "policy": "OK",
+  "trend_keywords": [
+    "台9線",
+    "國5塞車",
+    "國道5號",
+    "天氣",
+    "宜蘭住宿",
+    "替代道路",
+    "雪隧",
+    "高乘載"
+  ],
+  "policy_columns": {
+    "hov_active": true,
+    "hov_release_min": true,
+    "free_toll_active": true,
+    "free_toll_end_min": true
+  },
+  "section_meta": {
+    "n_parquet_files": 429,
+    "panel_rows": 247104,
+    "panel_days": 429,
+    "date_min": "2021-06-22",
+    "date_max": "2026-11-22",
+    "congestion_level_mismatch_vs_speed": 0,
+    "corridors": [
+      "N1_NB",
+      "N1_SB",
+      "N3_NB",
+      "N3_SB",
+      "N5_NB",
+      "N5_SB"
+    ],
+    "section_rows": 57131712,
+    "section_agg_rows": 1112832
+  }
+}

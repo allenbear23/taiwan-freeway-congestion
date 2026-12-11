@@ -1,0 +1,8 @@
+[字型] 已註冊 /Users/allen/.fonts/NotoSansTC-Regular.otf
+[字型] 已註冊 /Users/allen/.fonts/NotoSansTC-Bold.otf
+[完成] fig1_holiday_overview.png
+[完成] fig2_ablation_comparison.png
+[完成] fig3_confusion_matrix_modelC.png
+[完成] fig4_travel_time_quantile.png
+[完成] fig5_feature_importance.png
+[final_figures] 完成 5/5 張圖，輸出目錄：/Users/allen/highwaypredict/outputs/figures

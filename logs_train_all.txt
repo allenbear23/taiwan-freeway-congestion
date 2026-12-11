@@ -1,0 +1,17 @@
+train=95040 test=27072
+features=57
+0:	learn: 1.3224981	total: 180ms	remaining: 18.6s
+100:	learn: 0.4502316	total: 10.1s	remaining: 301ms
+103:	learn: 0.4439217	total: 10.4s	remaining: 0us
+
+=== Overall 2026 ===
+  Macro F1: 0.5424  Severe Recall: 0.8010  P50 MAE: 12.4846  P90 Cov: 0.9587
+  N1_NB: n=4512 macro_f1=0.3416 severe_recall=0.0000 p50_mae=19.7694
+  N1_SB: n=4512 macro_f1=0.3459 severe_recall=0.0000 p50_mae=19.4683
+  N3_NB: n=4512 macro_f1=0.3128 severe_recall=0.0000 p50_mae=13.2370
+  N3_SB: n=4512 macro_f1=0.2499 severe_recall=0.0000 p50_mae=12.4950
+  N5_NB: n=4512 macro_f1=0.4928 severe_recall=0.8878 p50_mae=5.7478
+  N5_SB: n=4512 macro_f1=0.4416 severe_recall=0.5825 p50_mae=4.1903
+saved predictions_2026_all_corridors.csv
+saved predictions_2025_all_corridors.csv
+2025 overall macro_f1=0.5643

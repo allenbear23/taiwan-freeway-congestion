@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台灣國道分段壅塞預測系統 — 技術介紹</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #3b82f6;
+    --accent2: #10b981;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 16px;
+    margin-bottom: 40px;
+  }
+  header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+  header p { font-size: 1.2rem; color: #cbd5e1; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin: 4px;
+  }
+  section { margin-bottom: 50px; }
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+  }
+  h3 { font-size: 1.3rem; margin: 15px 0 10px; color: var(--accent2); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .metric-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .metric-box .value { font-size: 2.2rem; font-weight: bold; color: var(--accent); }
+  .metric-box .label { color: var(--muted); font-size: 0.9rem; }
+  .metric-box .delta { font-size: 0.85rem; margin-top: 5px; }
+  .delta.up { color: var(--accent2); }
+  .delta.down { color: var(--danger); }
+
+  /* Pipeline flow */
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+  }
+  .pipe-step {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: center;
+    min-width: 140px;
+    font-size: 0.85rem;
+  }
+  .pipe-step .icon { font-size: 1.8rem; }
+  .pipe-arrow { color: var(--accent); font-size: 1.5rem; }
+
+  /* Tech stack */
+  .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+  .tech-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .tech-item .icon { font-size: 2rem; margin-bottom: 8px; }
+  .tech-item .name { font-weight: bold; }
+  .tech-item .role { color: var(--muted); font-size: 0.85rem; }
+
+  /* Comparison table */
+  table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+  th, td { padding: 12px; text-align: center; border: 1px solid var(--border); }
+  th { background: var(--accent); color: white; }
+  tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+  .best { background: rgba(16,185,129,0.2); font-weight: bold; }
+
+  /* Architecture diagram */
+  .arch {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+  .arch-layer {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 15px 25px;
+    text-align: center;
+    width: 80%;
+    max-width: 700px;
+  }
+  .arch-layer.data { border-color: var(--accent2); }
+  .arch-layer.model { border-color: var(--warn); }
+  .arch-layer.output { border-color: var(--danger); }
+  .arch-arrow { color: var(--muted); font-size: 1.5rem; }
+
+  /* Chart container */
+  .chart-container { position: relative; height: 350px; margin: 20px 0; }
+
+  footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>🚗 台灣國道分段壅塞預測系統</h1>
+  <p>Section-Level Freeway Congestion Prediction with Nowcast</p>
+  <div>
+    <span class="badge">CatBoost</span>
+    <span class="badge">Streamlit</span>
+    <span class="badge">TDX API</span>
+    <span class="badge">TDCS eTag</span>
+    <span class="badge">Python 3.11</span>
+  </div>
+</header>
+
+<!-- ===== 1. 系統概覽 ===== -->
+<section>
+  <h2>1. 系統概覽</h2>
+  <p>本系統從高公局 TDCS eTag 門架資料出發，建立<strong>交流道區段（section）層級</strong>的壅塞預測模型，取代傳統走廊平均值，避免壅塞被稀釋。涵蓋國道 1/3/5 號，預測 15 分鐘粒度的車速與壅塞等級。</p>
+
+  <div class="grid" style="margin-top: 20px;">
+    <div class="metric-box">
+      <div class="value">0.5883</div>
+      <div class="label">Macro F1（測試集）</div>
+      <div class="delta up">↑ +9.6% vs 走廊級</div>
+    </div>
+    <div class="metric-box">
+      <div class="value">4.86</div>
+      <div class="label">Speed MAE (km/h)</div>
+      <div class="delta up">↓ -11.8% vs 初版</div>
+    </div>
+    <div class="metric-box">
+      <div class="value">95.7%</div>
+      <div class="label">Accuracy</div>
+      <div class="delta up">↑ +11.1% vs 初版</div>
+    </div>
+    <div class="metric-box">
+      <div class="value">1,932</div>
+      <div class="label">訓練日數</div>
+      <div class="delta up">+718% 資料量</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. 技術棧 ===== -->
+<section>
+  <h2>2. 技術棧</h2>
+  <div class="tech-grid">
+    <div class="tech-item">
+      <div class="icon">🐍</div>
+      <div class="name">Python 3.11</div>
+      <div class="role">核心語言</div>
+    </div>
+    <div class="tech-item">
+      <div class="icon">🐱</div>
+      <div class="name">CatBoost</div>
+      <div class="role">分類 + 回歸模型</div>
+    </div>
+    <div class="tech-item">
+      <div class="icon">📊</div>
+      <div class="name">Pandas / NumPy</div>
+      <div class="role">資料處理</div>
+    </div>
+    <div class="tech-item">
+      <div class="icon">🏹</div>
+      <div class="name">PyArrow</div>
+      <div class="role">Parquet 讀寫</div>
+    </div>
+    <div class="tech-item">
+      <div class="icon">🌐</div>
+      <div class="name">Streamlit</div>
+      <div class="role">互動式網站</div>
+    </div>
+    <div class="tech-item">
+      <div class="icon">📈</div>
+      <div class="name">Plotly</div>
+      <div class="role">互動式圖表</div>
+    </div>
+    <div class="tech-item">
+      <div class="icon">📡</div>
+      <div class="name">TDX API</div>
+      <div class="role">即時路況 Nowcast</div>
+    </div>
+    <div class="tech-item">
+      <div class="icon">🏷️</div>
+      <div class="name">TDCS M05A</div>
+      <div class="role">eTag 門架資料</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. 資料 Pipeline ===== -->
+<section>
+  <h2>3. 資料 Pipeline</h2>
+  <div class="pipeline">
+    <div class="pipe-step"><div class="icon">📦</div>TDCS M05A<br>tar.gz 原始檔</div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><div class="icon">🔧</div>warm_all_days<br>每日 section.parquet</div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><div class="icon">📋</div>build_section_panel<br>57.1M rows</div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><div class="icon">🌦️</div>build_features_v2<br>天氣/日曆/趨勢</div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><div class="icon">🔗</div>build_section_features<br>Section × 全域特徵</div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><div class="icon">🔮</div>add_anticipatory<br>anticipatory 特徵</div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><div class="icon">🐱</div>train_section<br>CatBoost clf+reg</div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step"><div class="icon">🌐</div>app.py<br>Streamlit 網站</div>
+  </div>
+
+  <h3>Anticipatory 特徵</h3>
+  <div class="card">
+    <p>為捕捉「連假前一日提早出發」的行為，新增以下特徵：</p>
+    <ul style="margin-left: 20px; margin-top: 10px;">
+      <li><strong>next_day_cong</strong>：同段同時段次日的壅塞等級（shift -1）</li>
+      <li><strong>is_anticipatory</strong>：次日壅塞 > 今日壅塞 → 1</li>
+      <li><strong>is_election_day</strong>：是否為選舉日</li>
+      <li><strong>days_to_election</strong>：距離選舉日的天數</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 4. 模型比較 ===== -->
+<section>
+  <h2>4. 模型比較</h2>
+  <div class="chart-container">
+    <canvas id="modelChart"></canvas>
+  </div>
+  <table>
+    <tr>
+      <th>方法</th>
+      <th>Macro F1</th>
+      <th>Accuracy</th>
+      <th>Speed MAE</th>
+      <th>嚴重 Recall</th>
+      <th>結論</th>
+    </tr>
+    <tr>
+      <td>走廊級（舊版）</td>
+      <td>0.3896</td>
+      <td>—</td>
+      <td>—</td>
+      <td>—</td>
+      <td>被取代</td>
+    </tr>
+    <tr>
+      <td>Section-level (初版)</td>
+      <td>0.5343</td>
+      <td>0.846</td>
+      <td>5.51</td>
+      <td>~0.71</td>
+      <td>基礎</td>
+    </tr>
+    <tr class="best">
+      <td>Section-level (全資料)</td>
+      <td>0.5835</td>
+      <td>0.9572</td>
+      <td>4.86</td>
+      <td>0.4135</td>
+      <td>✅ 採用</td>
+    </tr>
+    <tr class="best">
+      <td>+ Threshold Tuning</td>
+      <td>0.5883</td>
+      <td>0.9566</td>
+      <td>4.86</td>
+      <td>0.3921</td>
+      <td>✅ 最終</td>
+    </tr>
+    <tr>
+      <td>類別加權</td>
+      <td>0.3981</td>
+      <td>0.8236</td>
+      <td>5.73</td>
+      <td>0.7328</td>
+      <td>❌ 整體崩潰</td>
+    </tr>
+    <tr>
+      <td>Two-stage</td>
+      <td>0.5313</td>
+      <td>0.9418</td>
+      <td>—</td>
+      <td>0.4331</td>
+      <td>❌ 整體下降</td>
+    </tr>
+    <tr>
+      <td>Ensemble</td>
+      <td>0.4275</td>
+      <td>0.8464</td>
+      <td>—</td>
+      <td>—</td>
+      <td>❌ 低於單一</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ===== 5. 系統架構 ===== -->
+<section>
+  <h2>5. 系統架構</h2>
+  <div class="arch">
+    <div class="arch-layer data">📊 資料層：TDCS M05A → section_panel → features_v2 → section_features</div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer model">🐱 模型層：CatBoost Classifier (壅塞等級) + Regressor (車速)</div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer">🔮 預測層：section_predictions_future_YYYYMMDD.csv</div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer output">🌐 應用層：Streamlit 網站 + TDX Nowcast</div>
+  </div>
+
+  <h3>Nowcast 流程</h3>
+  <div class="card">
+    <p><strong>TDX API</strong> → 即時路況（464 筆/次，每 5 分鐘更新）→ 作為 nowcast 輸入 → 1-2 小時預測（預估 Macro F1 ~85%+）</p>
+    <p style="margin-top: 10px; color: var(--muted);">代理模式：無 API 金鑰時，使用最近一天的預測資料作為 pseudo-nowcast。</p>
+  </div>
+</section>
+
+<!-- ===== 6. 網站功能 ===== -->
+<section>
+  <h2>6. 網站功能（Streamlit）</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🗺️ 熱力圖</h3>
+      <p>各路段 × 時段車速（連續值，RdYlGn 色彩）</p>
+    </div>
+    <div class="card">
+      <h3>📊 小時長條圖</h3>
+      <p>每小時平均旅行時間，顏色=最高壅塞等級</p>
+    </div>
+    <div class="card">
+      <h3>⏰ 推薦出發時間</h3>
+      <p>白天時段、 trip-duration-aware、歷史對照</p>
+    </div>
+    <div class="card">
+      <h3">🛣️ 行程規劃</h3>
+      <p>自動計算旅行時間（模型 P50），多路段加總</p>
+    </div>
+    <div class="card">
+      <h3">📡 即時路況</h3>
+      <p>TDX Nowcast + 代理模式</p>
+    </div>
+    <div class="card">
+      <h3">📈 歷史參考</h3>
+      <p>同日期歷史壅塞狀況對比</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. 限制與未來工作 ===== -->
+<section>
+  <h2>7. 限制與未來工作</h2>
+  <div class="card">
+    <ul style="margin-left: 20px;">
+      <li><strong>Day-ahead 上限</strong>：理論 Macro F1 ~0.85-0.90，需 nowcast 才能突破</li>
+      <li><strong>資料起始</strong>：TDCS M05A 僅從 2021-06-22 起，無法取得更早資料</li>
+      <li><strong>嚴重壅塞稀少</strong>：Level 3 只佔 ~1.5%，模型難以學習</li>
+      <li><strong>GPU 限制</strong>：Apple Silicon 不支援 CatBoost GPU，訓練使用 CPU</li>
+      <li><strong>未來</strong>：Nowcast 模式、Oversampling、Two-stage 模型、更多 lag 特徵</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>台灣國道分段壅塞預測系統 — 資料科學期末報告</p>
+  <p style="font-size: 0.85rem; margin-top: 10px;">技術架構文件：TECHNICAL_ARCHITECTURE.md | 網站：http://localhost:8501</p>
+</footer>
+
+</div>
+
+<script>
+// Model comparison chart
+const ctx = document.getElementById('modelChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['走廊級', 'Section 初版', 'Section 全資料', '+Threshold', '類別加權', 'Two-stage', 'Ensemble'],
+    datasets: [{
+      label: 'Macro F1',
+      data: [0.3896, 0.5343, 0.5835, 0.5883, 0.3981, 0.5313, 0.4275],
+      backgroundColor: [
+        '#64748b', '#94a3b8', '#3b82f6', '#10b981', '#ef4444', '#f59e0b', '#8b5cf6'
+      ],
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      title: { display: true, text: '各模型 Macro F1 比較', color: '#e2e8f0', font: { size: 16 } }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        max: 0.7,
+        ticks: { color: '#94a3b8' },
+        grid: { color: '#334155' }
+      },
+      x: {
+        ticks: { color: '#94a3b8', font: { size: 10 } },
+        grid: { display: false }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+features=57 train=47520 test=13536
+
+=== 2026 Validation (CatBoost tuned subset) ===
+  n_test=13536
+  Macro F1: 0.5490
+  Severe Recall: 0.7170
+  Log Loss: 0.6671
+  Brier: 0.3594
+  P50 MAE: 3.7809
+  P90 Coverage: 0.9518
+  P90 Mean Width: 8.4664
+
+--- Per-corridor 2026 ---
+  N1_SB: n=4512 macro_f1=0.4492 severe_recall=0.2485 p50_mae=4.7489
+  N5_NB: n=4512 macro_f1=0.5251 severe_recall=0.8570 p50_mae=4.2654
+  N5_SB: n=4512 macro_f1=0.4887 severe_recall=0.5625 p50_mae=2.3282
+
+saved validation_2026_metrics.csv and predictions_2026_catboost.csv

@@ -1,0 +1,7 @@
+{
+  "best_approach": "threshold_0.15",
+  "best_severe_recall": 0.9914529914529915,
+  "approach1_sr": 0.9572649572649573,
+  "approach2_sr": 0.9914529914529915,
+  "approach3_sr": 0.9523809523809523
+}

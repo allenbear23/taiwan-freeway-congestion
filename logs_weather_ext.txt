@@ -1,0 +1,6 @@
+TPE: 27048 列 × 19 欄 -> data/external/weather/hourly_ext_TPE.csv
+NTP: 27048 列 × 19 欄 -> data/external/weather/hourly_ext_NTP.csv
+TAY: 27048 列 × 19 欄 -> data/external/weather/hourly_ext_TAY.csv
+HSC: 27048 列 × 19 欄 -> data/external/weather/hourly_ext_HSC.csv
+YLP: 27048 列 × 19 欄 -> data/external/weather/hourly_ext_YLP.csv
+SUA: 27048 列 × 19 欄 -> data/external/weather/hourly_ext_SUA.csv

@@ -1,0 +1,47 @@
+=== Step 1: Preparing Calendar & 2022-2025 Section Profiles ===
+  Loaded 2022: full=10,785,504 rows -> train_days=107 (42 hol + 65 non-hol)
+  Loaded 2023: full=10,791,648 rows -> train_days=113 (48 hol + 65 non-hol)
+  Loaded 2024: full=10,818,624 rows -> train_days=105 (40 hol + 65 non-hol)
+  Loaded 2025: full=10,793,472 rows -> train_days=102 (37 hol + 65 non-hol)
+  2026 test sections: 1,400,064 rows (47 days, 314 sections)
+
+=== Step 2: Training Per-Corridor V12 Section Models (76 features) ===
+  N1_NB: train=3,031,680 test=339,072 sec_tt_MAE=0.296m (199.0s)
+  N1_SB: train=3,031,680 test=339,072 sec_tt_MAE=0.280m (205.1s)
+  N3_NB: train=3,156,384 test=347,424 sec_tt_MAE=0.215m (201.5s)
+  N3_SB: train=3,156,384 test=347,424 sec_tt_MAE=0.196m (202.2s)
+  N5_NB: train=122,976 test=13,536 sec_tt_MAE=1.341m (21.1s)
+  N5_SB: train=122,976 test=13,536 sec_tt_MAE=0.753m (14.7s)
+
+=== Step 3: Applying 30-Day Section Free-Flow Alignment + V11 Corridor Reconciliation ===
+
+=== Step 4: 2026 Holdout Validation (Old Section Model vs V12 vs V12 Reconciled) ===
+                      scope                        model  tt_mae_min  tt_mape_pct  spd_mae_kmh
+   ALL_314_SECTIONS_OVERALL            Old_Section_Model    0.288634     6.197515     5.516722
+   ALL_314_SECTIONS_OVERALL              V12_Section_Raw    0.261595     5.798861     4.732827
+   ALL_314_SECTIONS_OVERALL            V12_Section+FF30d    0.239744     5.083411     4.068814
+   ALL_314_SECTIONS_OVERALL V12_Section+FF30d+Reconciled    0.294871     7.100267     5.717998
+   ALL_314_SECTIONS_HOLIDAY            Old_Section_Model    0.334281     6.597687     5.872484
+   ALL_314_SECTIONS_HOLIDAY              V12_Section_Raw    0.312274     6.571774     5.272003
+   ALL_314_SECTIONS_HOLIDAY            V12_Section+FF30d    0.290414     5.844059     4.608611
+   ALL_314_SECTIONS_HOLIDAY V12_Section+FF30d+Reconciled    0.358799     8.427352     6.698672
+  TRIP: 國1南 台北→新竹 (25K-95K)            Old_Section_Model    5.853301     9.063757          NaN
+  TRIP: 國1南 台北→新竹 (25K-95K)            V12_Section+FF30d    4.288935     6.178900          NaN
+  TRIP: 國1南 台北→新竹 (25K-95K) V12_Section+FF30d+Reconciled    4.263432     6.736773          NaN
+TRIP: 國1南 台中→高雄 (178K-370K)            Old_Section_Model    6.566113     4.922678          NaN
+TRIP: 國1南 台中→高雄 (178K-370K)            V12_Section+FF30d    4.992822     3.576557          NaN
+TRIP: 國1南 台中→高雄 (178K-370K) V12_Section+FF30d+Reconciled    4.870451     3.778672          NaN
+TRIP: 國3南 基隆→屏東全線 (0K-427K)            Old_Section_Model   12.202285     4.336792          NaN
+TRIP: 國3南 基隆→屏東全線 (0K-427K)            V12_Section+FF30d    7.782961     2.675740          NaN
+TRIP: 國3南 基隆→屏東全線 (0K-427K) V12_Section+FF30d+Reconciled    7.835626     2.923961          NaN
+ TRIP: 國3北 新竹→台北 (100K-20K)            Old_Section_Model    4.029294     6.585069          NaN
+ TRIP: 國3北 新竹→台北 (100K-20K)            V12_Section+FF30d    3.741138     5.929103          NaN
+ TRIP: 國3北 新竹→台北 (100K-20K) V12_Section+FF30d+Reconciled    3.463744     5.587975          NaN
+ TRIP: 國5北 頭城→南港全線 (0K-31K)            Old_Section_Model    4.562212    13.164563          NaN
+ TRIP: 國5北 頭城→南港全線 (0K-31K)            V12_Section+FF30d    3.213158     9.327517          NaN
+ TRIP: 國5北 頭城→南港全線 (0K-31K) V12_Section+FF30d+Reconciled    3.231887     9.657490          NaN
+ TRIP: 國5南 南港→頭城全線 (0K-31K)            Old_Section_Model    2.826658     9.966586          NaN
+ TRIP: 國5南 南港→頭城全線 (0K-31K)            V12_Section+FF30d    1.657463     5.413352          NaN
+ TRIP: 國5南 南港→頭城全線 (0K-31K) V12_Section+FF30d+Reconciled    1.737623     5.611559          NaN
+
+Saved /Users/allen/highwaypredict/outputs/optimized/section_predictions_2026_v12.csv (1,400,064 rows) in 909.0s.

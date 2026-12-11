@@ -1,0 +1,15 @@
+﻿scope,model,tt_mae_min,tt_mape_pct,spd_mae_kmh
+ALL_314_SECTIONS_OVERALL,Pure_D1,0.2413,4.86,4.08
+ALL_314_SECTIONS_OVERALL,Pure_H1h_Ridge,0.2066,4.9,3.6
+TRIP: 國1南 台北→新竹 (25K-95K),Pure_D1,4.086,6.16,
+TRIP: 國1南 台北→新竹 (25K-95K),Pure_H1h_Ridge,2.399,3.94,
+TRIP: 國1南 台中→高雄 (178K-370K),Pure_D1,4.645,3.45,
+TRIP: 國1南 台中→高雄 (178K-370K),Pure_H1h_Ridge,3.504,2.7,
+TRIP: 國3南 基隆→屏東全線 (0K-427K),Pure_D1,7.309,2.53,
+TRIP: 國3南 基隆→屏東全線 (0K-427K),Pure_H1h_Ridge,4.061,1.5,
+TRIP: 國3北 新竹→台北 (100K-20K),Pure_D1,3.325,5.2,
+TRIP: 國3北 新竹→台北 (100K-20K),Pure_H1h_Ridge,2.409,3.87,
+TRIP: 國5北 頭城→南港全線 (0K-31K),Pure_D1,3.227,9.54,
+TRIP: 國5北 頭城→南港全線 (0K-31K),Pure_H1h_Ridge,2.274,6.78,
+TRIP: 國5南 南港→頭城全線 (0K-31K),Pure_D1,1.618,5.21,
+TRIP: 國5南 南港→頭城全線 (0K-31K),Pure_H1h_Ridge,1.143,3.94,

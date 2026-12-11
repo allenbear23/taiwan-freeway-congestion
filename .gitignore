@@ -9,7 +9,20 @@ venv/
 data/raw/
 data/cache/
 data/processed/
+!data/processed/interchange_ref.json
 data/external/
+
+# Remotion 依賴與影音產出（超過 GitHub 輕量標準）
+video_remotion/node_modules/
+video_remotion/public/audio/
+outputs/simple_v1/*.mp4
+outputs/simple_v1/*_prev_*.png
+outputs/simple_v1/remotion_preview_*.png
+outputs/simple_v1/video_frames/
+
+# 超過 100MB 之大型逐路段預測 CSV（可由 simple_pipeline/train_section.py 重現）
+outputs/optimized/section_predictions_*.csv
+outputs/simple_v1/section/section_predictions_*.csv
 
 # outputs/ 報告與圖表要進版控，故不忽略
 
@@ -17,3 +30,4 @@ data/external/
 .DS_Store
 Thumbs.db
 *.part
+.env

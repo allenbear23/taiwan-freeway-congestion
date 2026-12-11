@@ -1,0 +1,31 @@
+total rows: 6278400
+train=3311232 val=1567104 test=1400064
+train sampled=993370
+num features: 185
+0:	learn: 1.2642854	test: 1.2628881	best: 1.2628881 (0)	total: 766ms	remaining: 2m 32s
+50:	learn: 0.2726052	test: 0.2600719	best: 0.2600719 (50)	total: 28.9s	remaining: 1m 24s
+100:	learn: 0.2262612	test: 0.2172632	best: 0.2172632 (100)	total: 1m 8s	remaining: 1m 7s
+150:	learn: 0.2146847	test: 0.2101611	best: 0.2101611 (150)	total: 1m 58s	remaining: 38.6s
+199:	learn: 0.2073494	test: 0.2061612	best: 0.2061612 (199)	total: 2m 55s	remaining: 0us
+
+bestTest = 0.206161243
+bestIteration = 199
+
+clf best_iter: 199
+0:	learn: 15.3881838	test: 14.8266107	best: 14.8266107 (0)	total: 343ms	remaining: 1m 8s
+50:	learn: 10.5199260	test: 10.4419987	best: 10.4419987 (50)	total: 13.6s	remaining: 39.6s
+100:	learn: 9.9502778	test: 10.1224254	best: 10.1224254 (100)	total: 23.5s	remaining: 23s
+150:	learn: 9.5848439	test: 9.9632696	best: 9.9617659 (149)	total: 34.1s	remaining: 11.1s
+199:	learn: 9.3591326	test: 9.8407852	best: 9.8407852 (199)	total: 43.5s	remaining: 0us
+
+bestTest = 9.840785194
+bestIteration = 199
+
+reg best_iter: 199
+
+=== Section-level 2026 (sampled) ===
+  Macro F1: 0.3896
+  Speed MAE: 5.7740 km/h
+  Congestion dist (pred): {0: 194417, 1: 3777, 3: 1341, 2: 465}
+  Congestion dist (true): {0: 187736, 1: 5659, 2: 3545, 3: 3060}
+saved models

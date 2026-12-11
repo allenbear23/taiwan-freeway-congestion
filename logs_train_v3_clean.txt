@@ -1,0 +1,17 @@
+Schema-aligned production-safe features: 57
+
+=== Step 1: 2025 Validation (train 2023-2024, val 2025) ===
+  Unified_LGBM_bal : F1=0.5768 SevRec=0.6777 SevPrec=0.6167 MAE=10.65 MAPE=7.16% P90Cov=0.893
+  PerCorr_lgb_bal  : F1=0.5865 SevRec=0.6520 SevPrec=0.6589 MAE=10.51 MAPE=6.91% P90Cov=0.860
+  PerCorr_cb_unw   : F1=0.5788 SevRec=0.6361 SevPrec=0.6810 MAE=10.80 MAPE=7.14% P90Cov=0.887
+  PerCorr_cb_bal   : F1=0.5833 SevRec=0.7662 SevPrec=0.5903 MAE=10.80 MAPE=7.14% P90Cov=0.887
+  PerCorr_ensemble_bal: F1=0.5956 SevRec=0.6899 SevPrec=0.6406 MAE=10.51 MAPE=6.94% P90Cov=0.883
+
+=== Step 2: Regularized Holiday Thresholds & Conformal P90 (fit on 2025 val) ===
+  2025 Val Tuned   : F1=0.5939 SevRec=0.7369 SevPrec=0.6183 MAE=10.51 MAPE=6.94% P90Cov=0.901
+
+=== Step 3: 2026 Holdout Validation (train 2023-2025, test 2026) ===
+  2026 Unified_LGB : F1=0.5186 SevRec=0.4478 SevPrec=0.5877 MAE=10.55 MAPE=7.07% P90Cov=0.941
+  2026 PerCorr_cb  : F1=0.5960 SevRec=0.7022 SevPrec=0.6091 MAE=9.90 MAPE=6.86% P90Cov=0.936
+  2026 EnsembleRaw : F1=0.6098 SevRec=0.5821 SevPrec=0.6474 MAE=9.70 MAPE=6.74% P90Cov=0.929
+  2026 Tuned+Conf  : F1=0.6116 SevRec=0.6162 SevPrec=0.6534 MAE=9.70 MAPE=6.74% P90Cov=0.939

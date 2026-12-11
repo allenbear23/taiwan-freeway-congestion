@@ -1,0 +1,22 @@
+C+CAL+STRUCT: macro_f1=0.5608 severe_recall=0.7588 p50_mae=4.0991 p90_cov=0.9226
+C+CAL+STRUCT+SP: macro_f1=0.5560 severe_recall=0.7550 p50_mae=4.0543 p90_cov=0.9163
+C+CAL+STRUCT+TR: macro_f1=0.5653 severe_recall=0.7712 p50_mae=4.0579 p90_cov=0.9115
+C+CAL+STRUCT+SP+TR: macro_f1=0.5630 severe_recall=0.7469 p50_mae=4.0503 p90_cov=0.9093
+C+STRUCT: macro_f1=0.5528 severe_recall=0.7399 p50_mae=4.1393 p90_cov=0.9237
+C+CAL: macro_f1=0.5567 severe_recall=0.7345 p50_mae=4.1953 p90_cov=0.9173
+
+--- Per-corridor CatBoost ---
+  N1_SB: macro_f1=0.4061 severe_recall=0.2884 p50_mae=4.6863
+  N5_NB: macro_f1=0.5823 severe_recall=0.7923 p50_mae=4.5238
+  N5_SB: macro_f1=0.5415 severe_recall=0.6743 p50_mae=2.3143
+  Global (per-corridor): macro_f1=0.5548 severe_recall=0.7059
+
+saved improve_subset_metrics.csv and improve_percorridor_metrics.csv
+                model  n_features  macro_f1  severe_recall   p50_mae  p90_coverage
+         C+CAL+STRUCT          62  0.560764       0.758770  4.099057      0.922628
+      C+CAL+STRUCT+SP          72  0.555994       0.754992  4.054297      0.916339
+      C+CAL+STRUCT+TR          71  0.565293       0.771182  4.057870      0.911491
+   C+CAL+STRUCT+SP+TR          81  0.562957       0.746897  4.050270      0.909329
+             C+STRUCT          28  0.552755       0.739881  4.139299      0.923742
+                C+CAL          58  0.556697       0.734485  4.195302      0.917256
+Per-corridor CatBoost          57  0.554805       0.705882 30.642079           NaN

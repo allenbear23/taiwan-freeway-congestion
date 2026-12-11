@@ -1,0 +1,20 @@
+
+=== 2025: train=64512 test=30528 ===
+  N1_NB: n_tr=10752 n_te=5088 macro_f1=0.3819 severe_recall=0.0000 p50_mae=17.0797 p90_cov=0.8795 classes=[np.int64(0), np.int64(1)]
+  N1_SB: n_tr=10752 n_te=5088 macro_f1=0.3568 severe_recall=0.0000 p50_mae=14.4893 p90_cov=0.8721 classes=[np.int64(0), np.int64(1)]
+  N3_NB: n_tr=10752 n_te=5088 macro_f1=0.3998 severe_recall=0.0000 p50_mae=12.4537 p90_cov=0.8756 classes=[np.int64(0), np.int64(1)]
+  N3_SB: n_tr=10752 n_te=5088 macro_f1=0.2488 severe_recall=0.0000 p50_mae=10.9915 p90_cov=0.8783 classes=[np.int64(0), np.int64(1)]
+  N5_NB: n_tr=10752 n_te=5088 macro_f1=0.5867 severe_recall=0.8182 p50_mae=4.8868 p90_cov=0.9064 classes=[np.int64(0), np.int64(1), np.int64(2), np.int64(3)]
+  N5_SB: n_tr=10752 n_te=5088 macro_f1=0.5375 severe_recall=0.6378 p50_mae=2.4018 p90_cov=0.9106 classes=[np.int64(0), np.int64(1), np.int64(2), np.int64(3)]
+  OVERALL 2025: macro_f1=0.5921 severe_recall=0.7698 p50_mae=10.3838 p90_cov=0.8871
+  saved predictions_2025_percorr.csv
+
+=== 2026: train=95040 test=27072 ===
+  N1_NB: n_tr=15840 n_te=4512 macro_f1=0.3647 severe_recall=0.0000 p50_mae=14.7360 p90_cov=0.9348 classes=[np.int64(0), np.int64(1)]
+  N1_SB: n_tr=15840 n_te=4512 macro_f1=0.3616 severe_recall=0.0000 p50_mae=13.3867 p90_cov=0.9455 classes=[np.int64(0), np.int64(1)]
+  N3_NB: n_tr=15840 n_te=4512 macro_f1=0.3217 severe_recall=0.0000 p50_mae=12.1773 p90_cov=0.9322 classes=[np.int64(0), np.int64(1)]
+  N3_SB: n_tr=15840 n_te=4512 macro_f1=0.2566 severe_recall=0.0000 p50_mae=11.1901 p90_cov=0.9654 classes=[np.int64(0), np.int64(1)]
+  N5_NB: n_tr=15840 n_te=4512 macro_f1=0.5571 severe_recall=0.7071 p50_mae=3.9196 p90_cov=0.9133 classes=[np.int64(0), np.int64(1), np.int64(2), np.int64(3)]
+  N5_SB: n_tr=15840 n_te=4512 macro_f1=0.5900 severe_recall=0.5850 p50_mae=2.2579 p90_cov=0.9395 classes=[np.int64(0), np.int64(1), np.int64(2), np.int64(3)]
+  OVERALL 2026: macro_f1=0.5967 severe_recall=0.6724 p50_mae=9.6113 p90_cov=0.9385
+  saved predictions_2026_percorr.csv

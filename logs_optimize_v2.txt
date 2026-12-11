@@ -1,0 +1,95 @@
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+/Users/allen/highwaypredict/.venv/lib/python3.11/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+splits OK
+[ablation 2025] C ...
+  macro_f1=0.5301 severe_recall=0.5267 p50_mae=4.2752 p90_cov=0.8791
+[ablation 2025] C+WX ...
+  macro_f1=0.5053 severe_recall=0.5224 p50_mae=5.1335 p90_cov=0.9087
+[ablation 2025] C+CAL ...
+  macro_f1=0.5392 severe_recall=0.5380 p50_mae=4.0545 p90_cov=0.8808
+[ablation 2025] C+SP ...
+  macro_f1=0.5214 severe_recall=0.5310 p50_mae=4.1880 p90_cov=0.8669
+[ablation 2025] C+TR ...
+  macro_f1=0.5265 severe_recall=0.5456 p50_mae=4.3320 p90_cov=0.8802
+[ablation 2025] C+STRUCT ...
+  macro_f1=0.5438 severe_recall=0.5397 p50_mae=4.2277 p90_cov=0.8789
+[ablation 2025] V2 ...
+  macro_f1=0.5287 severe_recall=0.5305 p50_mae=4.4349 p90_cov=0.8836
+[ablation 2024] C ...
+  macro_f1=0.4839 severe_recall=0.4697 p50_mae=5.6588 p90_cov=0.8492
+[ablation 2024] C+WX ...
+  macro_f1=0.4775 severe_recall=0.4478 p50_mae=6.1042 p90_cov=0.8499
+[ablation 2024] C+CAL ...
+  macro_f1=0.5088 severe_recall=0.5355 p50_mae=5.3940 p90_cov=0.8347
+[ablation 2024] C+SP ...
+  macro_f1=0.5024 severe_recall=0.5057 p50_mae=5.4561 p90_cov=0.8301
+[ablation 2024] C+TR ...
+  macro_f1=0.4951 severe_recall=0.5031 p50_mae=5.6064 p90_cov=0.8616
+[ablation 2024] C+STRUCT ...
+  macro_f1=0.5113 severe_recall=0.5318 p50_mae=5.6091 p90_cov=0.8463
+[ablation 2024] V2 ...
+  macro_f1=0.5113 severe_recall=0.5235 p50_mae=5.4341 p90_cov=0.8301
+ablation 完成 (306.9s)
+[tune] 2023 train / 2024 val, 20 trials ...
+  trial 1/20: score=0.4844 macro_f1=0.5041 severe_recall=0.5230 log_loss=0.5563 best_iter=102
+  trial 2/20: score=0.4943 macro_f1=0.5048 severe_recall=0.5652 log_loss=0.5789 best_iter=100
+  trial 3/20: score=0.4953 macro_f1=0.5157 severe_recall=0.5647 log_loss=0.6033 best_iter=54
+  trial 4/20: score=0.5007 macro_f1=0.5012 severe_recall=0.5908 log_loss=0.5775 best_iter=99
+  trial 5/20: score=0.4909 macro_f1=0.5016 severe_recall=0.5491 log_loss=0.5583 best_iter=75
+  trial 6/20: score=0.4922 macro_f1=0.5016 severe_recall=0.5543 log_loss=0.5602 best_iter=107
+  trial 7/20: score=0.4962 macro_f1=0.5010 severe_recall=0.5736 log_loss=0.5723 best_iter=62
+  trial 8/20: score=0.4921 macro_f1=0.5131 severe_recall=0.5376 log_loss=0.5578 best_iter=39
+  trial 9/20: score=0.4930 macro_f1=0.5141 severe_recall=0.5673 log_loss=0.6216 best_iter=260
+  trial 10/20: score=0.5020 macro_f1=0.5151 severe_recall=0.5898 log_loss=0.6074 best_iter=70
+  trial 11/20: score=0.5019 macro_f1=0.5307 severe_recall=0.5517 log_loss=0.5689 best_iter=44
+  trial 12/20: score=0.4938 macro_f1=0.4977 severe_recall=0.5678 log_loss=0.5674 best_iter=129
+  trial 13/20: score=0.4991 macro_f1=0.5235 severe_recall=0.5652 log_loss=0.5993 best_iter=121
+  trial 14/20: score=0.5018 macro_f1=0.5120 severe_recall=0.5720 log_loss=0.5593 best_iter=41
+  trial 15/20: score=0.4976 macro_f1=0.5020 severe_recall=0.5788 log_loss=0.5764 best_iter=126
+  trial 16/20: score=0.5004 macro_f1=0.5114 severe_recall=0.5762 log_loss=0.5778 best_iter=36
+  trial 17/20: score=0.4908 macro_f1=0.5086 severe_recall=0.5350 log_loss=0.5486 best_iter=69
+  trial 18/20: score=0.4974 macro_f1=0.5144 severe_recall=0.5710 log_loss=0.5977 best_iter=283
+  trial 19/20: score=0.4864 macro_f1=0.5029 severe_recall=0.5297 log_loss=0.5530 best_iter=101
+  trial 20/20: score=0.5009 macro_f1=0.5170 severe_recall=0.5720 log_loss=0.5815 best_iter=95
+best score=0.5020 best_iter=70
+[final 2025] V2 macro_f1=0.5356 severe_recall=0.6530 p50_mae=4.1695 p90_cov=0.9278
+[final 2024] V2 macro_f1=0.5213 severe_recall=0.5929 p50_mae=5.2319 p90_cov=0.9144
+完成，總計 439.1s

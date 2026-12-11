@@ -1,0 +1,28 @@
+/Users/allen/highwaypredict/improve_accuracy.py:41: Pandas4Warning: Series.dt.dayofyear is deprecated and will be removed in a future version. Use Series.dt.day_of_year instead.
+  df["day_of_year"] = df["date"].dt.dayofyear
+/Users/allen/highwaypredict/improve_accuracy.py:41: Pandas4Warning: Series.dt.dayofyear is deprecated and will be removed in a future version. Use Series.dt.day_of_year instead.
+  df["day_of_year"] = df["date"].dt.dayofyear
+/Users/allen/highwaypredict/improve_accuracy.py:41: Pandas4Warning: Series.dt.dayofyear is deprecated and will be removed in a future version. Use Series.dt.day_of_year instead.
+  df["day_of_year"] = df["date"].dt.dayofyear
+/Users/allen/highwaypredict/improve_accuracy.py:41: Pandas4Warning: Series.dt.dayofyear is deprecated and will be removed in a future version. Use Series.dt.day_of_year instead.
+  df["day_of_year"] = df["date"].dt.dayofyear
+features=78 train=64512 test=30528
+0:	learn: 1.3541389	test: 1.3671568	best: 1.3671568 (0)	total: 104ms	remaining: 51.7s
+100:	learn: 0.4591036	test: 0.7868837	best: 0.7868837 (100)	total: 3.94s	remaining: 15.6s
+200:	learn: 0.3132382	test: 0.7429132	best: 0.7419250 (194)	total: 7.71s	remaining: 11.5s
+300:	learn: 0.2443536	test: 0.7437915	best: 0.7397432 (251)	total: 11.5s	remaining: 7.58s
+Stopped by overfitting detector  (50 iterations wait)
+
+bestTest = 0.7397432224
+bestIteration = 251
+
+Shrink model to first 252 iterations.
+best_iter=251
+
+=== Improved Model (2025 test) ===
+  Accuracy: 0.8524
+  Macro F1: 0.5728
+  Severe Recall: 0.8266
+  Class dist (pred): {0: 23040, 1: 5006, 2: 2267, 3: 215}
+  Class dist (true): {0: 25746, 1: 3144, 2: 1426, 3: 212}
+saved improved_metrics.json

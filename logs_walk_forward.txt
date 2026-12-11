@@ -1,0 +1,56 @@
+
+=== fold_2024 : train 2023 → test 2024 ===
+root = /Users/allen/highwaypredict
+output = /Users/allen/highwaypredict/outputs/walk_forward/fold_2024
+years = train (2023,) / test (2024,)
+[1/7] 面板 47520 列 / 165 天 (0.4s)
+[2/7] 外部來源 calendars=OK; weather={'TPE': 'OK', 'YLP': 'OK', 'TAY': 'OK'}; trends=OK; policy=OK (0.2s)
+[3/7] 切分 train=16704 列 / 58 天；test=15552 列 / 54 天
+[4/7] 特徵數 A/B/C = 3/12/24；跳過 0 項；低變異特徵 ['makeup_week_flag']
+[5/7] 模型 A 完成 (10.7s)
+[5/7] 模型 B 完成 (10.0s)
+[5/7] 模型 C 完成 (10.6s)
+[6/7] 2024 test 指標（A / B / C）
+                                 A      B      C
+Macro F1                    0.3677 0.4580 0.4747
+嚴重壅塞 (L2+L3) Recall         0.3946 0.5297 0.4843
+Multi-class Log Loss        0.8420 0.7068 0.6884
+Brier Score (one-hot, 四類加總) 0.4666 0.3838 0.3699
+旅行時間 P50 MAE (分鐘)           6.8977 6.0179 5.5564
+P90 覆蓋率                     0.8942 0.8502 0.8650
+[7/7] C 相對 A/B 改善 (%)
+        macro_f1  severe_recall  log_loss  brier  p50_mae  p90_coverage
+C_vs_A    +29.11         +22.75    +18.23 +20.74   +19.45         -3.26
+C_vs_B     +3.66          -8.57     +2.60  +3.63    +7.67         +1.74
+完成，耗時 32.7 秒；輸出至 /Users/allen/highwaypredict/outputs/walk_forward/fold_2024
+
+耗時 34.6s
+
+=== fold_2025 : train 2023,2024 → test 2025 ===
+root = /Users/allen/highwaypredict
+output = /Users/allen/highwaypredict/outputs/walk_forward/fold_2025
+years = train (2023, 2024) / test (2025,)
+[1/7] 面板 47520 列 / 165 天 (0.4s)
+[2/7] 外部來源 calendars=OK; weather={'TPE': 'OK', 'YLP': 'OK', 'TAY': 'OK'}; trends=OK; policy=OK (0.2s)
+[3/7] 切分 train=32256 列 / 112 天；test=15264 列 / 53 天
+[4/7] 特徵數 A/B/C = 3/12/24；跳過 0 項；低變異特徵 []
+[5/7] 模型 A 完成 (10.2s)
+[5/7] 模型 B 完成 (10.7s)
+[5/7] 模型 C 完成 (12.0s)
+[6/7] 2025 test 指標（A / B / C）
+                                 A      B      C
+Macro F1                    0.4054 0.4885 0.5309
+嚴重壅塞 (L2+L3) Recall         0.3157 0.4544 0.5564
+Multi-class Log Loss        0.7536 0.6251 0.5374
+Brier Score (one-hot, 四類加總) 0.4168 0.3410 0.2909
+旅行時間 P50 MAE (分鐘)           5.8085 4.7593 4.2618
+P90 覆蓋率                     0.8898 0.8792 0.8825
+[7/7] C 相對 A/B 改善 (%)
+        macro_f1  severe_recall  log_loss  brier  p50_mae  p90_coverage
+C_vs_A    +30.96         +76.24    +28.69 +30.20   +26.63         -0.82
+C_vs_B     +8.69         +22.45    +14.02 +14.69   +10.45         +0.38
+完成，耗時 34.5 秒；輸出至 /Users/allen/highwaypredict/outputs/walk_forward/fold_2025
+
+耗時 36.9s
+
+完成：/Users/allen/highwaypredict/outputs/walk_forward/walk_forward_report.md

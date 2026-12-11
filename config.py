@@ -28,9 +28,24 @@ for _p in (RAW, PROCESSED, EXTERNAL, CACHE, EDA_FIGS):
 #   km 可由 ID 推得；若有官方對照表可放 data/external/gantry_km.csv 覆蓋。
 # ----------------------------------------------------------------------------
 CORRIDORS: dict[str, dict] = {
-    "N5_SB": {
-        "name": "國5 南港系統→頭城（南向）",
-        "road": "05", "direction": "S", "km_min": 0.0, "km_max": 31.0,
+    "N1_NB": {
+        "name": "國1 基隆→高雄（北向）",
+        "road": "01", "direction": "N", "km_min": 0.0, "km_max": 375.0,
+        "gantry_kinds": ("F",), "axis": "time",
+    },
+    "N1_SB": {
+        "name": "國1 基隆→高雄（南向）",
+        "road": "01", "direction": "S", "km_min": 0.0, "km_max": 375.0,
+        "gantry_kinds": ("F",), "axis": "time",
+    },
+    "N3_NB": {
+        "name": "國3 基隆→屏東（北向）",
+        "road": "03", "direction": "N", "km_min": 0.0, "km_max": 427.0,
+        "gantry_kinds": ("F",), "axis": "time",
+    },
+    "N3_SB": {
+        "name": "國3 基隆→屏東（南向）",
+        "road": "03", "direction": "S", "km_min": 0.0, "km_max": 427.0,
         "gantry_kinds": ("F",), "axis": "time",
     },
     "N5_NB": {
@@ -38,9 +53,9 @@ CORRIDORS: dict[str, dict] = {
         "road": "05", "direction": "N", "km_min": 0.0, "km_max": 31.0,
         "gantry_kinds": ("F",), "axis": "time",
     },
-    "N1_SB": {
-        "name": "國1 桃園→新竹（南向）",
-        "road": "01", "direction": "S", "km_min": 45.0, "km_max": 100.0,
+    "N5_SB": {
+        "name": "國5 南港系統→頭城（南向）",
+        "road": "05", "direction": "S", "km_min": 0.0, "km_max": 31.0,
         "gantry_kinds": ("F",), "axis": "time",
     },
     # 注意：TDCS M05A/M06A 僅含國道 1/3/5 之 eTag 門架，國2 無 M05A 資料。

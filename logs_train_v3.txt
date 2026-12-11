@@ -1,0 +1,35 @@
+=== Step 1: 2025 Validation Benchmark (6 corridors, C+CAL+STRUCT+TR) ===
+  Unified_LGBM_V3 : F1=0.5762 SevRec=0.6276 SevPrec=0.6909 MAE=10.75 MAPE=7.31% P90Cov=0.883
+  PerCorr_lgb         : F1=0.5595 SevRec=0.6203 SevPrec=0.6715 MAE=10.48 MAPE=7.12% P90Cov=0.841
+  PerCorr_lgb_log     : F1=0.5595 SevRec=0.6203 SevPrec=0.6715 MAE=10.43 MAPE=6.94% P90Cov=0.836
+  PerCorr_catboost    : F1=0.5613 SevRec=0.6270 SevPrec=0.6761 MAE=10.53 MAPE=7.09% P90Cov=0.871
+  PerCorr_catboost_bal: F1=0.5750 SevRec=0.7582 SevPrec=0.6340 MAE=10.53 MAPE=7.09% P90Cov=0.871
+  PerCorr_ensemble    : F1=0.5622 SevRec=0.6227 SevPrec=0.6667 MAE=10.37 MAPE=7.02% P90Cov=0.868
+
+=== Step 2: Tune Holiday Thresholds & Conformal P90 on 2025 Val (PerCorr_ensemble) ===
+  2025 Val Tuned  : F1=0.5840 SevRec=0.7442 SevPrec=0.6223 MAE=10.37 MAPE=7.02% P90Cov=0.901
+
+=== Step 3: 2026 Holdout Validation (train 2023-2025, test 2026) ===
+  2026 Unified_LGB: F1=0.4490 SevRec=0.2544 SevPrec=0.5710 MAE=12.10 MAPE=8.34% P90Cov=0.892
+  2026 EnsembleRaw: F1=0.4639 SevRec=0.3390 SevPrec=0.5867 MAE=13.13 MAPE=10.04% P90Cov=0.909
+  2026 Tuned+Conf : F1=0.4624 SevRec=0.3191 SevPrec=0.5442 MAE=13.13 MAPE=10.04% P90Cov=0.921
+
+=== 2026 Holdout Slices (PerCorr_ensemble+TunedThr+ConfP90) ===
+                     slice     n  macro_f1  severe_recall  severe_precision   p50_mae  p50_mape_pct  p90_coverage  p90_width
+                   OVERALL 27072  0.462371       0.319119          0.544242 13.133890     10.044673      0.921432  15.223916
+    HOLIDAY (is_holiday=1) 12672  0.417745       0.174079          0.537255 16.154774     11.335529      0.878551  19.403994
+NON-HOLIDAY (is_holiday=0) 14400  0.497489       0.503226          0.547368 10.475512      8.908720      0.959167  11.545446
+            corridor:N1_NB  4512  0.288317            NaN               NaN 20.781865      8.144821      0.919105  22.408416
+    corridor:N1_NB|HOLIDAY  2112  0.270124            NaN               NaN 25.257991      9.530775      0.886837  32.966475
+            corridor:N1_SB  4512  0.323985            NaN               NaN 17.224590      6.686872      0.927305  23.626505
+    corridor:N1_SB|HOLIDAY  2112  0.268931            NaN               NaN 20.833563      7.782252      0.890152  26.262054
+            corridor:N3_NB  4512  0.248803            NaN               NaN 16.418883      6.115696      0.924424  17.347228
+    corridor:N3_NB|HOLIDAY  2112  0.247429            NaN               NaN 21.046726      7.426868      0.878314  27.402209
+            corridor:N3_SB  4512  0.249861            NaN               NaN 14.780295      5.489718      0.941046  19.146982
+    corridor:N3_SB|HOLIDAY  2112  0.249704            NaN               NaN 18.680875      6.579051      0.892992  20.086910
+            corridor:N5_NB  4512  0.452122       0.421053          0.567604  5.990102     20.101020      0.897163   6.756758
+    corridor:N5_NB|HOLIDAY  2112  0.395099       0.231810          0.556911  7.407215     23.822225      0.831439   7.460523
+            corridor:N5_SB  4512  0.393246       0.062500          0.320513  3.607603     13.729911      0.919548   2.057605
+    corridor:N5_SB|HOLIDAY  2112  0.376809       0.000000          0.000000  3.702276     12.872001      0.891572   2.245792
+
+Done in 436.6s. Artifacts saved to /Users/allen/highwaypredict/outputs/optimized_v3

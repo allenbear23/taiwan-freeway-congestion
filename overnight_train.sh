@@ -1,0 +1,21 @@
+#!/bin/bash
+cd /Users/allen/highwaypredict
+
+echo "=== Waiting for current training to finish ==="
+while pgrep -f "train_section_model.py" > /dev/null 2>&1; do
+    sleep 30
+done
+echo "Current training finished."
+
+echo "=== Regenerating historical section predictions ==="
+.venv/bin/python generate_section_predictions.py 2>&1 | tail -5
+
+echo "=== Regenerating future predictions (today + 7 days) ==="
+for i in 0 1 2 3 4 5 6 7; do
+    d=$(date -v+${i}d +%Y-%m-%d 2>/dev/null)
+    echo "Predicting $d..."
+    .venv/bin/python predict_section_future.py --date $d 2>&1 | tail -1
+done
+
+echo "=== Overnight pipeline complete ==="
+date

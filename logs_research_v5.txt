@@ -1,0 +1,35 @@
+Base V4 schema-safe features: 59
+
+=== Stage 1: Factor-by-Factor Ablation on 2025 Validation (All 6 Corridors: N1/N3/N5) ===
+  V4_Base           : F1=0.5989 SevRec=0.6923 MAE=10.35 MAPE=6.73% | West(N1/N3) F1=0.7241 MAE=13.79 | N5 F1=0.5884 MAE=3.45
+  +G1_LUNAR         : F1=0.6173(+0.0183) SevRec=0.7161 MAE=9.10(-1.25) MAPE=6.20%(-0.53) | West F1=0.8024(+0.0783) MAE=11.99 | N5 F1=0.5995 MAE=3.32 -> [KEEP]
+  +G2_SOLAR         : F1=0.5997(+0.0007) SevRec=0.7015 MAE=10.32(-0.02) MAPE=6.69%(-0.04) | West F1=0.7131(-0.0110) MAE=13.77 | N5 F1=0.5900 MAE=3.43 -> [KEEP]
+  +G3_ANTICIP       : F1=0.6019(+0.0030) SevRec=0.7192 MAE=10.11(-0.24) MAPE=6.57%(-0.16) | West F1=0.7278(+0.0037) MAE=13.49 | N5 F1=0.5921 MAE=3.34 -> [KEEP]
+  +G4_POLICY        : F1=0.5959(-0.0030) SevRec=0.6923 MAE=10.41(+0.06) MAPE=6.73%(+0.00) | West F1=0.7279(+0.0038) MAE=13.90 | N5 F1=0.5845 MAE=3.43 -> [DROP]
+  +G5_WX_COMPACT    : F1=0.5674(-0.0315) SevRec=0.6941 MAE=10.44(+0.09) MAPE=6.97%(+0.24) | West F1=0.7197(-0.0044) MAE=13.86 | N5 F1=0.5557 MAE=3.59 -> [DROP]
+  +G6_BOTTLENECK    : F1=0.5850(-0.0140) SevRec=0.7051 MAE=10.36(+0.02) MAPE=6.75%(+0.02) | West F1=0.7266(+0.0025) MAE=13.81 | N5 F1=0.5732 MAE=3.48 -> [DROP]
+  V5_Winners        : F1=0.6294 SevRec=0.7570 MAE=8.60 MAPE=5.84% | West F1=0.8055 MAE=11.32 | N5 F1=0.6122 MAE=3.16 [G1_LUNAR,G2_SOLAR,G3_ANTICIP]
+  V5_All6Groups     : F1=0.6073 SevRec=0.7357 MAE=8.63 MAPE=6.11% | West F1=0.8105 MAE=11.27 | N5 F1=0.5882 MAE=3.33
+
+=== Stage 2: 2026 Holdout Comparison (V4_Base vs V5_Winners) ===
+  2026 V4_Base (59 feats)           OVERALL: F1=0.6106 SevRec=0.5906 SevPrec=0.6482 LL=0.2603 ECE=0.0147 MAE=9.48 MAPE=6.60% P90Cov=0.937
+  2026 V5_Winners (86 feats)        OVERALL: F1=0.6186 SevRec=0.6923 SevPrec=0.6685 LL=0.2478 ECE=0.0179 MAE=8.59 MAPE=5.87% P90Cov=0.942
+
+--- Per-Corridor 2026 (V4 vs V5) ---
+                model corridor  macro_f1  severe_recall   p50_mae  p50_mape_pct  p90_coverage
+   V4_Base (59 feats)  OVERALL  0.610592       0.590618  9.484421      6.600932      0.937389
+   V4_Base (59 feats)    N1_NB  0.387329            NaN 14.451416      5.689411      0.947695
+   V4_Base (59 feats)    N1_SB  0.336968            NaN 12.981052      4.981586      0.944149
+   V4_Base (59 feats)    N3_NB  0.338441            NaN 11.715500      4.465914      0.946809
+   V4_Base (59 feats)    N3_SB  0.279497            NaN 11.031300      4.074779      0.951684
+   V4_Base (59 feats)    N5_NB  0.571520       0.692155  4.500717     13.156094      0.903147
+   V4_Base (59 feats)    N5_SB  0.573414       0.335000  2.226538      7.237807      0.930851
+V5_Winners (86 feats)  OVERALL  0.618578       0.692253  8.594834      5.872420      0.941896
+V5_Winners (86 feats)    N1_NB  0.405086            NaN 13.259785      5.136128      0.934840
+V5_Winners (86 feats)    N1_SB  0.387663            NaN 11.786283      4.566096      0.951463
+V5_Winners (86 feats)    N3_NB  0.357087            NaN 11.172791      4.214835      0.941711
+V5_Winners (86 feats)    N3_SB  0.335679            NaN  9.530215      3.577220      0.965869
+V5_Winners (86 feats)    N5_NB  0.582808       0.773585  3.816130     11.141714      0.924202
+V5_Winners (86 feats)    N5_SB  0.572795       0.487500  2.003802      6.598530      0.933289
+
+Done in 553.0s.

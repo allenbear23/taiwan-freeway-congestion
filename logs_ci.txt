@@ -1,0 +1,3 @@
+[Fold 2024] n=15552 days=54 完成
+[Fold 2025] n=15264 days=53 完成
+完成：/Users/allen/highwaypredict/outputs/phase2/confidence_intervals.md / /Users/allen/highwaypredict/outputs/phase2/confidence_intervals.csv（116.9s）

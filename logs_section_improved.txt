@@ -1,0 +1,44 @@
+total rows: 6278400
+train=3311232 val=1567104 test=1400064
+train sampled=1655616
+num features: 185
+class weights: [0.2721074482037729, 6.252515181727545, 24.147720311542837, 36.48660084626234]
+0:	learn: 1.3623973	test: 1.3642725	best: 1.3642725 (0)	total: 2.56s	remaining: 16m 59s
+100:	learn: 0.9067846	test: 0.9634170	best: 0.9634170 (100)	total: 5m 24s	remaining: 16m
+200:	learn: 0.8451815	test: 0.9341118	best: 0.9341118 (200)	total: 12m 16s	remaining: 12m 8s
+300:	learn: 0.8115493	test: 0.9243406	best: 0.9243406 (300)	total: 17m 57s	remaining: 5m 54s
+399:	learn: 0.7852012	test: 0.9169982	best: 0.9166141 (396)	total: 24m 7s	remaining: 0us
+
+bestTest = 0.916614134
+bestIteration = 396
+
+Shrink model to first 397 iterations.
+clf best_iter: 396
+
+=== Section Model (2026 test sample) ===
+  Accuracy: 0.8141
+  Macro F1: 0.3604
+  Severe Recall: 0.7128
+  Class dist (pred): {0: 161234, 2: 15301, 1: 11835, 3: 11630}
+  Class dist (true): {0: 187736, 1: 5659, 2: 3545, 3: 3060}
+
+Threshold tuning for severe (class 2+):
+  th=0.10: SR=0.9803 MF1=0.2107 Acc=0.5003
+  th=0.15: SR=0.9602 MF1=0.2396 Acc=0.5836
+  th=0.20: SR=0.9317 MF1=0.2623 Acc=0.6462
+  th=0.25: SR=0.8977 MF1=0.2838 Acc=0.6963
+  th=0.30: SR=0.8572 MF1=0.3008 Acc=0.7327
+  th=0.35: SR=0.8285 MF1=0.3158 Acc=0.7603
+  th=0.40: SR=0.8032 MF1=0.3299 Acc=0.7804
+saved model + metrics
+0:	learn: 2.7981371	test: 2.5875063	best: 2.5875063 (0)	total: 313ms	remaining: 2m 4s
+100:	learn: 1.5431845	test: 1.3582192	best: 1.3582192 (100)	total: 30.4s	remaining: 1m 30s
+200:	learn: 1.4205208	test: 1.3388525	best: 1.3376612 (198)	total: 56.9s	remaining: 56.3s
+300:	learn: 1.3490451	test: 1.3314174	best: 1.3311129 (276)	total: 1m 26s	remaining: 28.3s
+Stopped by overfitting detector  (50 iterations wait)
+
+bestTest = 1.329832683
+bestIteration = 318
+
+Shrink model to first 319 iterations.
+Travel Time MAE: 0.4260

@@ -1,0 +1,30 @@
+=== Step 1: Aggregating 5 Full Years (2021-2025) from section_features ===
+  2021: 111,168 rows, 193 days
+  2022: 210,240 rows, 365 days
+  2023: 210,240 rows, 365 days
+  2024: 210,816 rows, 366 days
+  2025: 210,240 rows, 365 days
+  2022-02-06 (初六 9-day CNY last day) N5_NB actual: mean=24.16 min, max=31.66 min
+
+=== Step 2: 2025 Validation (Train 2021-2024 FULL -> Val 2025 benchmark) ===
+  Train 2021-2024: 742,464 rows (1289 days), 92 features
+  2025 V9_5Year (ac=0.7, ar=1.0) ALL: F1=0.5510 Rec=0.5788 MAE=9.00 MAPE=5.93% P90=0.901
+  2025 V9_5Year HOLIDAY: F1=0.5668 Rec=0.6496 MAE=10.90 MAPE=6.42%
+
+=== Step 3: 2026 External Holdout (Train 2021-2025 FULL -> Test 2026) ===
+  Train 2021-2025: 952,704 rows (1654 days)
+  2026 V9_5Year ALL: F1=0.5898 Rec=0.6645 Prec=0.6931 LL=0.2584 ECE=0.0118 MAE=8.41 MAPE=6.19% P90=0.959
+  2026 V9_5Year HOL: F1=0.6380 Rec=0.8158 Prec=0.7405 MAE=9.15 MAPE=6.51% P90=0.967
+  >>> 2026-02-22 (初六) N5_NB D-1: actual mean=24.40, V9 pred mean=26.25, V9 pred peak=33.00, MAE=3.13 min <<<
+  2026 V9+V7 Blend ALL: F1=0.6298 Rec=0.7463 Prec=0.7071 LL=0.2339 MAE=8.23 MAPE=5.87% P90=0.959
+  2026 V9+V7 Blend HOL: F1=0.6874 Rec=0.8577 Prec=0.7679 MAE=9.02 MAPE=6.17% P90=0.963
+
+=== 2026 Per-Holiday (V9 5-Year Full) ===
+event    v9_f1   v9_rec  v9_prec    v9_mae  v9_mape  v9_n5_mae  v9_p90_cov
+   春節 0.601112 0.802432 0.756447  7.587967 5.613156   2.444219    0.981376
+  228 0.656315 0.873563 0.484076  9.099384 7.103597   2.900963    0.988889
+   清明 0.532603 0.789474 0.627615  8.812788 6.517275   3.355806    0.964410
+   端午 0.646639 0.841463 0.754098  8.566879 6.207883   2.963789    0.969792
+   中秋 0.553824 0.590517 0.810651 11.990613 7.605254   4.225962    0.869444
+
+Saved fig10_v9_5year_cny_fix.png! Done in 725.6s.

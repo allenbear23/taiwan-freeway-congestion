@@ -1,0 +1,24 @@
+CatBoost clf best_iter=142
+CatBoost reg best_iter p50=119 p90=217
+CatBoost tuned (early stopping):
+  macro_f1: 0.5463
+  severe_recall: 0.7566
+  severe_precision: 0.5117
+  log_loss: 0.6885
+  brier: 0.3666
+  p50_mae: 4.1516
+  p90_coverage: 0.9203
+  ece: 0.0541
+  p90_pinball: 1.5110
+saved catboost_tuned_metrics.csv
+CatBoost tuned (2024 fold):
+  macro_f1: 0.5317
+  severe_recall: 0.6555
+  severe_precision: 0.4864
+  log_loss: 0.6808
+  brier: 0.3649
+  p50_mae: 5.0039
+  p90_coverage: 0.8974
+  ece: 0.0663
+  p90_pinball: 2.0616
+saved predictions_2025_catboost.csv

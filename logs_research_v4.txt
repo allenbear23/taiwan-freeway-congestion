@@ -1,0 +1,31 @@
+Schema-safe features across 2024/2025/2026: 59
+
+=== Fold 2025 (Validation & Calibration Fit) ===
+  Selected Blend Weights on 2025: cls(LGB,CB,XGB,ORD)=(0.1, 0.4, 0.4, 0.1), reg(LGB,CB,XGB)=(0.4, 0.4, 0.2)
+  Temperature T=1.1124
+
+=== Evaluating Fold 2024 ===
+  2024 2_PerCorr_LGBM      : F1=0.5399 SevRec=0.6796 SevPrec=0.5346 MAE=12.35 MAPE=8.20% P90Cov=0.736
+  2024 3_PerCorr_CatBoost  : F1=0.5670 SevRec=0.7388 SevPrec=0.5207 MAE=12.16 MAPE=8.04% P90Cov=0.786
+  2024 4_PerCorr_XGBoost   : F1=0.5395 SevRec=0.7276 SevPrec=0.4955 MAE=12.41 MAPE=8.45% P90Cov=0.752
+  2024 5_PerCorr_Ordinal   : F1=0.5350 SevRec=0.7413 SevPrec=0.4998 MAE=12.15 MAPE=8.04% P90Cov=0.778
+  2024 6_V4_Ensemble_Raw   : F1=0.5529 SevRec=0.7269 SevPrec=0.5168 MAE=12.17 MAPE=8.09% P90Cov=0.780
+  2024 7_V4_Final_Calib_CQR: F1=0.5540 SevRec=0.6983 SevPrec=0.5323 LL=0.2895 ECE=0.0187 MAE=12.17 MAPE=8.09% P90Cov=0.824
+
+=== Evaluating Fold 2025 ===
+  2025 2_PerCorr_LGBM      : F1=0.5947 SevRec=0.6606 SevPrec=0.6667 MAE=10.44 MAPE=6.84% P90Cov=0.857
+  2025 3_PerCorr_CatBoost  : F1=0.5851 SevRec=0.7436 SevPrec=0.6099 MAE=10.52 MAPE=6.78% P90Cov=0.879
+  2025 4_PerCorr_XGBoost   : F1=0.6016 SevRec=0.7149 SevPrec=0.6524 MAE=10.54 MAPE=6.88% P90Cov=0.865
+  2025 5_PerCorr_Ordinal   : F1=0.6014 SevRec=0.7515 SevPrec=0.6014 MAE=10.36 MAPE=6.74% P90Cov=0.877
+  2025 6_V4_Ensemble_Raw   : F1=0.6051 SevRec=0.7326 SevPrec=0.6462 MAE=10.34 MAPE=6.74% P90Cov=0.879
+  2025 7_V4_Final_Calib_CQR: F1=0.6068 SevRec=0.7027 SevPrec=0.6642 LL=0.2572 ECE=0.0063 MAE=10.34 MAPE=6.74% P90Cov=0.901
+
+=== Evaluating Fold 2026 ===
+  2026 2_PerCorr_LGBM      : F1=0.5898 SevRec=0.4833 SevPrec=0.6193 MAE=9.58 MAPE=6.76% P90Cov=0.912
+  2026 3_PerCorr_CatBoost  : F1=0.5929 SevRec=0.6915 SevPrec=0.6104 MAE=9.57 MAPE=6.58% P90Cov=0.932
+  2026 4_PerCorr_XGBoost   : F1=0.5797 SevRec=0.5224 SevPrec=0.6271 MAE=9.96 MAPE=6.79% P90Cov=0.915
+  2026 5_PerCorr_Ordinal   : F1=0.6049 SevRec=0.5906 SevPrec=0.6039 MAE=9.49 MAPE=6.61% P90Cov=0.926
+  2026 6_V4_Ensemble_Raw   : F1=0.6025 SevRec=0.6127 SevPrec=0.6457 MAE=9.54 MAPE=6.62% P90Cov=0.924
+  2026 7_V4_Final_Calib_CQR: F1=0.5936 SevRec=0.5423 SevPrec=0.6428 LL=0.2637 ECE=0.0164 MAE=9.54 MAPE=6.62% P90Cov=0.936
+
+All 3 folds complete in 254.4s. Saved to /Users/allen/highwaypredict/outputs/final_report

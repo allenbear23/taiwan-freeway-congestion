@@ -19,7 +19,7 @@ import pandas as pd
 
 from config import CONGESTION_LEVELS, HOLIDAY_EVENTS, SLOT_MINUTES
 
-YEARS: tuple[int, ...] = (2023, 2024, 2025)
+YEARS: tuple[int, ...] = (2023, 2024, 2025, 2026)
 SLOTS_PER_DAY: int = int(24 * 60 / SLOT_MINUTES)
 WEATHER_STATIONS: tuple[str, ...] = ("TPE", "YLP", "TAY")
 

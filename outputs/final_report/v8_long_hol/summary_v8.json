@@ -1,0 +1,15 @@
+{
+  "selected_v8_variant": "V8a_LongHolPhys",
+  "v8_n_feats": 96,
+  "v5_n_feats": 86,
+  "scores_2025": {
+    "V5_Base": 0.26172358961629844,
+    "V8a_LongHolPhys": 0.25684972372518455,
+    "V8b_CapCny4_DropD5": 0.2467740050848531,
+    "V8c_DropD5_PairEnd": 0.2377289600650626,
+    "V8d_CapCny4_NoLunarDay": 0.20735088111084143
+  },
+  "T_v5": 1.0867196733599176,
+  "T_v8": 1.0847977941575213,
+  "elapsed_sec": 766.0
+}

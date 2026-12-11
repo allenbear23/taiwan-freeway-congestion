@@ -1,0 +1,4 @@
+                                                   variant  n_train  n_cal  n_test  p90_cov_uncal  p90_cov_cal  p50_mae  mean_width  pinball_cal
+                V1 clean (train 2023, cal 2024, test 2025)    16704  15552   15264       0.863142     0.921253 4.927352    7.320902     8.622650
+V2 practical (train 2023-2024, cal Q from 2024, test 2025)    32256  15552   15264       0.875917     0.924135 4.434866    7.087347     7.611967
+Q=1.1981

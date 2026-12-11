@@ -1,0 +1,23 @@
+root = /Users/allen/highwaypredict
+output = /Users/allen/highwaypredict/outputs/phase2
+years = train (2023, 2024) / test (2025,)
+[1/7] 面板 47520 列 / 165 天 (0.5s)
+[2/7] 外部來源 calendars=OK; weather={'TPE': 'OK', 'YLP': 'OK', 'TAY': 'OK'}; trends=OK; policy=OK (0.3s)
+[3/7] 切分 train=32256 列 / 112 天；test=15264 列 / 53 天
+[4/7] 特徵數 A/B/C = 3/12/24；跳過 0 項；低變異特徵 []
+[5/7] 模型 A 完成 (11.2s)
+[5/7] 模型 B 完成 (10.2s)
+[5/7] 模型 C 完成 (10.5s)
+[6/7] 2025 test 指標（A / B / C）
+                                 A      B      C
+Macro F1                    0.4054 0.4885 0.5309
+嚴重壅塞 (L2+L3) Recall         0.3157 0.4544 0.5564
+Multi-class Log Loss        0.7536 0.6251 0.5374
+Brier Score (one-hot, 四類加總) 0.4168 0.3410 0.2909
+旅行時間 P50 MAE (分鐘)           5.8085 4.7593 4.2618
+P90 覆蓋率                     0.8898 0.8792 0.8825
+[7/7] C 相對 A/B 改善 (%)
+        macro_f1  severe_recall  log_loss  brier  p50_mae  p90_coverage
+C_vs_A    +30.96         +76.24    +28.69 +30.20   +26.63         -0.82
+C_vs_B     +8.69         +22.45    +14.02 +14.69   +10.45         +0.38
+完成，耗時 33.4 秒；輸出至 /Users/allen/highwaypredict/outputs/phase2
