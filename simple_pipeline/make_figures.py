@@ -109,9 +109,9 @@ def sfig2_clean_weights(fw: pd.DataFrame):
 
     grp_color_map = {
         "當日時段（幾點幾分）": "#1E293B",
-        "星期與季節日曆": "#F59E0B",
+        "星期與月份日曆": "#F59E0B",
         "放假預期心理": "#10B981",
-        "連假結構與農曆日序": "#8B5CF6",
+        "連假類別與農曆日序": "#8B5CF6",
     }
 
     fig, axes = plt.subplots(1, 2, figsize=(15.0, 6.4), gridspec_kw={"width_ratios": [0.95, 1.35]})

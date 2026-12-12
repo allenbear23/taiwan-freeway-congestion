@@ -185,7 +185,7 @@ export default function App() {
       <header className="topbar">
         <div>
           <h1 className="brand-title">台灣國道連假塞車預測</h1>
-          <p className="brand-sub">17 欄純因果機器學習模型・2026–2027 全線事前預報</p>
+          <p className="brand-sub">8 欄極簡純因果機器學習模型・2026–2027 全線事前預報</p>
         </div>
         <div className="trust-pills">
           <span className="pill">2026 全線 MAE {meta.model_summary.corridor_d1_mae} 分</span>

@@ -603,8 +603,8 @@ with tab_day:
         )
         st.plotly_chart(fig_bar, use_container_width=True)
 
-        # --- 即時 17 欄純原因推論（支援 2027 任意日期） + 單時段 SHAP 分鐘數歸因帳單 ---
-        st.markdown("### 單時段「塞車歸因帳單」（17 欄純原因即時推論＋SHAP 分鐘數拆解）")
+        # --- 即時 8 欄極簡純原因推論（支援 2027 任意日期） + 單時段 SHAP 分鐘數歸因帳單 ---
+        st.markdown("### 單時段「塞車歸因帳單」（8 欄極簡純原因即時推論＋SHAP 分鐘數拆解）")
         try:
             live_cor = predict_corridor_day(use_cor, sel_date.strftime("%Y-%m-%d"))
             sh_c1, sh_c2 = st.columns([1, 2.2])

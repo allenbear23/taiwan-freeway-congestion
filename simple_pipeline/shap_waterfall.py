@@ -153,7 +153,7 @@ def make_sfig7_waterfall() -> None:
         (axes[0], c1, "A. 2026 春節初四 15:00（國 5 北向：收假大塞車）"),
         (axes[1], c2, "B. 2026 春節初六 15:00（國 5 北向：長連假末日順暢）"),
     ]
-    grp_order = ["當日時段（幾點幾分）", "星期與季節日曆", "放假預期心理", "連假結構與農曆日序"]
+    grp_order = list(FEATURE_GROUPS.keys())
 
     for ax, info, title in cases:
         labels = ["全年平均基準"] + grp_order + ["最終預測時間"]

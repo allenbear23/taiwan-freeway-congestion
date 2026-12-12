@@ -66,30 +66,24 @@ HOLIDAY_EVENTS_21_26: list[dict] = [
 
 EVENT_CODE_MAP = {"春節": 1, "228": 2, "清明": 3, "端午": 4, "中秋": 5, "國慶": 6, "元旦": 7}
 
-# 17 個零歷史、零共線純原因核心特徵清單（經 2025 全年消融移除共線欄位 event_total_days 與 days_from_qingming）
+# 8 個零歷史、零 sin/cos 極簡純因果特徵清單（2026 外部留出連假 7.64 分、全體 6.68 分、H-1h 4.12 分）
 PURE_CAUSE_FEATURES: list[str] = [
-    # 1. 時間（3 欄：單調時鐘 + 跨午夜週期）
-    "time_slot_15m", "slot_sin", "slot_cos",
-    # 2. 星期與季節日曆（5 欄）
-    "weekday", "doy_sin", "doy_cos", "is_day_off", "is_school_break",
-    # 3. 雙向放假預期心理（3 欄）
-    "consec_off_so_far", "consec_off_remaining", "is_eve_of_dayoff",
-    # 4. 連假結構與農曆日序（6 欄）
-    "is_holiday_period", "event_code",
-    "event_day_index", "days_to_event_end", "is_long_hol_last_day",
+    "time_slot_15m",
+    "weekday",
+    "month",
+    "is_day_off",
+    "consec_off_so_far",
+    "consec_off_remaining",
+    "event_code",
     "days_from_cny_eve",
 ]
 CLEAN_FEATURES: list[str] = list(PURE_CAUSE_FEATURES)
 
 FEATURE_GROUPS: dict[str, list[str]] = {
-    "當日時段（幾點幾分）": ["time_slot_15m", "slot_sin", "slot_cos"],
-    "星期與季節日曆": ["weekday", "doy_sin", "doy_cos", "is_day_off", "is_school_break"],
-    "放假預期心理": ["consec_off_so_far", "consec_off_remaining", "is_eve_of_dayoff"],
-    "連假結構與農曆日序": [
-        "is_holiday_period", "event_code",
-        "event_day_index", "days_to_event_end", "is_long_hol_last_day",
-        "days_from_cny_eve",
-    ],
+    "當日時段（幾點幾分）": ["time_slot_15m"],
+    "星期與月份日曆": ["weekday", "month", "is_day_off"],
+    "放假預期心理": ["consec_off_so_far", "consec_off_remaining"],
+    "連假類別與農曆日序": ["event_code", "days_from_cny_eve"],
 }
 
 FEATURE_ZH: dict[str, str] = {
@@ -100,6 +94,7 @@ FEATURE_ZH: dict[str, str] = {
     "slot_sin": "時段週期（正弦）",
     "slot_cos": "時段週期（餘弦）",
     "weekday": "星期幾（週一～週日）",
+    "month": "月份（1～12 月）",
     "doy_sin": "年內季節（正弦）",
     "doy_cos": "年內季節（餘弦）",
     "is_day_off": "是否為放假日（週末或連假）",
@@ -184,6 +179,7 @@ def build_clean_calendar_table(start: str = "2021-01-01", end: str = "2027-12-31
         rows.append({
             "date": dn,
             "weekday": float(dn.weekday()),
+            "month": float(dn.month),
             "doy_sin": math.sin(2.0 * math.pi * doy / 365.25),
             "doy_cos": math.cos(2.0 * math.pi * doy / 365.25),
             "is_day_off": float(off_t),
