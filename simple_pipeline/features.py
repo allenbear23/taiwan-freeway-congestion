@@ -66,12 +66,11 @@ HOLIDAY_EVENTS_21_26: list[dict] = [
 
 EVENT_CODE_MAP = {"春節": 1, "228": 2, "清明": 3, "端午": 4, "中秋": 5, "國慶": 6, "元旦": 7}
 
-# 8 個零歷史、零 sin/cos 極簡純因果特徵清單（2026 外部留出連假 7.64 分、全體 6.68 分、H-1h 4.12 分）
+# 7 個零歷史、零 sin/cos、零冗餘極簡純因果特徵清單（移除與 consec_off_so_far>0 等價之 is_day_off；2026 外部全體 6.55 分、連假 7.33 分）
 PURE_CAUSE_FEATURES: list[str] = [
     "time_slot_15m",
     "weekday",
     "month",
-    "is_day_off",
     "consec_off_so_far",
     "consec_off_remaining",
     "event_code",
@@ -81,7 +80,7 @@ CLEAN_FEATURES: list[str] = list(PURE_CAUSE_FEATURES)
 
 FEATURE_GROUPS: dict[str, list[str]] = {
     "當日時段（幾點幾分）": ["time_slot_15m"],
-    "星期與月份日曆": ["weekday", "month", "is_day_off"],
+    "星期與月份日曆": ["weekday", "month"],
     "放假預期心理": ["consec_off_so_far", "consec_off_remaining"],
     "連假類別與農曆日序": ["event_code", "days_from_cny_eve"],
 }

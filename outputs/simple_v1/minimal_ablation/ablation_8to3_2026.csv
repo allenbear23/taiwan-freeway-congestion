@@ -1,0 +1,8 @@
+n_feats,overall_mae,overall_mape,holiday_mae,holiday_mape,nonhol_mae,long200_lt20,chu6_n5nb_mae,subset,features,note
+8,6.57,4.5,7.42,4.84,5.82,98.5,2.4,8欄 (基準),"time_slot_15m, weekday, month, is_day_off, consec_off_so_far, consec_off_remaining, event_code, days_from_cny_eve",完整 8 欄人話特徵
+7,6.55,4.48,7.33,4.78,5.87,98.5,2.22,7欄 (-is_day_off),"time_slot_15m, weekday, month, consec_off_so_far, consec_off_remaining, event_code, days_from_cny_eve",移除與 consec_off_so_far>0 等價之 is_day_off
+7,6.89,4.66,7.39,4.88,6.46,98.0,2.16,7欄 (-event_code),"time_slot_15m, weekday, month, is_day_off, consec_off_so_far, consec_off_remaining, days_from_cny_eve",移除最低權重(1.71%)之 event_code
+6,6.86,4.62,7.33,4.8,6.45,98.0,2.21,"6欄 (-is_day_off,-event_code)","time_slot_15m, weekday, month, consec_off_so_far, consec_off_remaining, days_from_cny_eve",同時移除 is_day_off 與 event_code
+5,7.54,5.01,8.66,5.63,6.54,97.6,3.55,5欄 (去農曆),"time_slot_15m, weekday, month, consec_off_so_far, consec_off_remaining",僅留時段＋星期＋月份＋雙向連放天數
+4,7.78,5.18,8.98,5.67,6.71,97.3,4.12,4欄 (去月份),"time_slot_15m, weekday, consec_off_so_far, consec_off_remaining",僅留時段＋星期＋雙向連放天數
+3,8.98,6.04,11.43,7.47,6.82,95.4,3.94,3欄 (最底線),"time_slot_15m, weekday, consec_off_so_far",僅留時段＋星期＋已連放天數
