@@ -1,5 +1,87 @@
 import { useMemo, useState } from "react";
 
+interface GlossaryItem {
+  term: string;
+  zh: string;
+  plain: string;
+  example: string;
+}
+
+const GLOSSARY: GlossaryItem[] = [
+  {
+    term: "Gain",
+    zh: "切一刀省下的誤差",
+    plain: "「切分前猜錯的總分鐘數」減掉「切分後左右兩群猜錯的總分鐘數」。省下越多錯，Gain 就越大。",
+    example: "例：未切前總誤差 348 分，在 10:00 切一刀降到 161 分，省下 54% → 權重圖的 % 就是各特徵累積的 Gain 佔比。",
+  },
+  {
+    term: "殘差 (Residual)",
+    zh: "還沒猜準的缺口",
+    plain: "「實際開了幾分鐘」減掉「模型目前猜了幾分鐘」。正數代表猜太少、負數代表猜太多。",
+    example: "例：初四實際塞 60 分，第 1 棵樹先猜 42 分 → 還差 +18 分，這 +18 分就是第 2 棵樹要專門去補的殘差。",
+  },
+  {
+    term: "葉節點 (Leaf)",
+    zh: "分完後的最終箱子",
+    plain: "資料依序回答樹上的條件（如「放假嗎？」「剩幾天？」）後，最後掉進去的箱子。",
+    example: "例：平日箱裡存的「24 分」，就是掉進這箱的所有歷史資料中位數；未來查平日就直接回傳 24 分。",
+  },
+  {
+    term: "Leaf-wise",
+    zh: "葉子優先切分",
+    plain: "只挑目前「最亂、誤差最大」的那一個箱子繼續切；已經很整齊的箱子（如平日）直接停手不浪費。",
+    example: "例：左邊平日箱誤差已縮到 ±0.4 分就停止；右邊連假箱誤差 ±9.8 分，LightGBM 只把資源花在切右邊。",
+  },
+  {
+    term: "學習率 (η = 0.03)",
+    zh: "每棵樹只補一小步",
+    plain: "限制每棵新樹對殘差的修正幅度（只乘 0.03），讓 700 棵樹慢慢逼近答案，避免一次修過頭。",
+    example: "例：像慢慢轉水龍頭，單棵樹不會因某天突發車禍就整個歪掉。",
+  },
+  {
+    term: "過擬合 (Overfitting)",
+    zh: "死背考古題",
+    plain: "模型把過去某天的突發車禍硬背下來，舊資料很準、遇到 2026 新年份反而猜不準。",
+    example: "例：本專案限制每棵樹最多 31 片葉子＋採用 L1 絕對誤差，專門防止死背極端值。",
+  },
+  {
+    term: "對數壅塞倍率",
+    zh: "比半夜慢幾倍",
+    plain: "不直接猜分鐘數，改猜「實際時間 ÷ 過去 30 天半夜順暢時間」取對數，自動消除跨年路況漂移。",
+    example: "例：0 代表跟半夜一樣順暢（1 倍），0.69 代表比半夜慢 2 倍。",
+  },
+  {
+    term: "MAE / MAPE",
+    zh: "平均猜錯幾分 / 幾%",
+    plain: "MAE 是平均絕對誤差（分鐘）；MAPE 是相對誤差百分比。兩個數字都是越低越準。",
+    example: "例：2026 全線 MAE 6.55 分、MAPE 4.48%，代表開 100 分鐘平均只差約 4.5 分鐘。",
+  },
+  {
+    term: "Conformal P90",
+    zh: "90% 安全時間上界",
+    plain: "用 2025 驗證集算出來的保守緩衝上界，保證 90% 以上的日子實際耗時都不會超過這個時間。",
+    example: "例：適合趕時間、不想遲到的人參考，2026 實測涵蓋率達 92.5%。",
+  },
+  {
+    term: "Ridge H-1h",
+    zh: "出發前 1 小時微調",
+    plain: "出發前 1 小時讀取剛發生的真實塞車誤差（絕不看未來），用 20 行線性公式微調事前預測。",
+    example: "例：能即時捕捉突發事故或大雨，讓全線 MAE 從 6.55 分再降至 4.11 分。",
+  },
+  {
+    term: "TreeSHAP",
+    zh: "塞車原因帳單",
+    plain: "把單一預測拆解成「基準＋時段加減幾分＋預期心理加減幾分＋農曆加減幾分」，加總精準等於預測值。",
+    example: "例：初四 15:00 = 基準 24.4 + 時段 10.7 + 預期心理 16.9 + 農曆 3.5 − 日曆 1.1 = 54.4 分。",
+  },
+  {
+    term: "防洩漏 diff = 0.0",
+    zh: "證明沒偷看未來",
+    plain: "刻意把未來時段與當天的資料改成 +500 分亂數；若模型預測變動量完全為 0，就證明零資訊洩漏。",
+    example: "例：本專案 H-1h 與過去 30 天基準皆通過擾動測試，diff = 0.0。",
+  },
+];
+
 // 24-hour realistic N5_NB holiday travel-time points for interactive split demo
 const SPLIT_POINTS = [
   { h: 1, y: 21 }, { h: 2, y: 22 }, { h: 3, y: 21 }, { h: 4, y: 22 },
@@ -160,8 +242,30 @@ export function TreeExplainer() {
       <h3 className="paper-h2">互動圖解：3 分鐘看懂決策樹與 LightGBM 的運作原理</h3>
       <p className="paper-lead" style={{ marginBottom: 14 }}>
         本系統使用的 <strong>LightGBM</strong> 屬於「回歸決策樹（Regression Tree）＋梯度提升（Gradient Boosting）」模型。
-        透過下方 <strong>3 個互動實驗</strong>，不用背公式就能完全理解：樹怎麼自己找切點、葉子裡的分鐘數怎麼來，以及 700 棵樹如何接力把誤差修準。
+        先看下方<strong>白話名詞小字典</strong>，再透過 <strong>3 個互動實驗</strong>，不用背公式就能完全理解樹怎麼切、數字怎麼來。
       </p>
+
+      {/* ==================== PLAIN-LANGUAGE GLOSSARY ==================== */}
+      <div className="lab-block">
+        <div className="lab-header">
+          <div>
+            <span className="lab-num">名詞小字典</span>
+            <strong className="lab-title">先看懂這 12 個技術名詞（全部白話＋舉例）</strong>
+          </div>
+        </div>
+        <div className="glossary-grid">
+          {GLOSSARY.map((g) => (
+            <div key={g.term} className="gloss-card">
+              <div className="gloss-head">
+                <span className="gloss-term">{g.term}</span>
+                <span className="gloss-zh">{g.zh}</span>
+              </div>
+              <p className="gloss-plain">{g.plain}</p>
+              <p className="gloss-ex">{g.example}</p>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ==================== WIDGET 1: SPLIT & GAIN ==================== */}
       <div className="lab-block">
