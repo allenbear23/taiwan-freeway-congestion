@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { AcademicPaperTab } from "./AcademicPaperTab";
 
 interface CorridorInfo {
   id: string;
@@ -112,7 +113,7 @@ export default function App() {
   const [forecasts, setForecasts] = useState<Record<string, Record<string, DayForecast>> | null>(null);
   const [verify, setVerify] = useState<Record<string, Record<string, VerifyDay>> | null>(null);
 
-  const [tab, setTab] = useState<"plan" | "shap" | "verify">("plan");
+  const [tab, setTab] = useState<"plan" | "shap" | "verify" | "paper">("plan");
   const [corId, setCorId] = useState("N5_NB");
   const [holId, setHolId] = useState("2027_春節");
   const [selDate, setSelDate] = useState("");
@@ -194,6 +195,7 @@ export default function App() {
         </div>
       </header>
 
+      {tab !== "paper" && (
       <section className="controls">
         <div className="ctrl-box">
           <label className="ctrl-label" htmlFor="cor-sel">國道與方向</label>
@@ -229,6 +231,7 @@ export default function App() {
           </div>
         )}
       </section>
+      )}
 
       <nav className="tabs">
         <button className={`tab-btn ${tab === "plan" ? "active" : ""}`} onClick={() => setTab("plan")}>
@@ -239,6 +242,9 @@ export default function App() {
         </button>
         <button className={`tab-btn ${tab === "verify" ? "active" : ""}`} onClick={() => setTab("verify")}>
           2026 實測驗證
+        </button>
+        <button className={`tab-btn ${tab === "paper" ? "active" : ""}`} onClick={() => setTab("paper")}>
+          論文與技術原理
         </button>
       </nav>
 
@@ -410,6 +416,8 @@ export default function App() {
           </div>
         </section>
       )}
+
+      {tab === "paper" && <AcademicPaperTab />}
 
       <footer className="footer">
         <div>
