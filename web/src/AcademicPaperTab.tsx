@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { TreeExplainer } from "./TreeExplainer";
 
 const FIG_BASE = "./figures/";
 
@@ -115,6 +116,9 @@ export function AcademicPaperTab() {
           </div>
         </div>
       </section>
+
+      {/* Interactive Decision Tree & LightGBM Explainer */}
+      <TreeExplainer />
 
       {/* Section 1: Mathematical Formulation */}
       <section className="card paper-section">
