@@ -207,4 +207,4 @@
 1. **期末專題報告**：依本手冊撰寫，內嵌上方 7 張 300 DPI 圖表。
 2. **Colab 程式碼**：[Taiwan_Freeway_PureCause_Final_Colab.ipynb](https://github.com/allenbear23/taiwan-freeway-congestion/blob/main/Taiwan_Freeway_PureCause_Final_Colab.ipynb)（GitHub 一鍵開啟：https://colab.research.google.com/github/allenbear23/taiwan-freeway-congestion/blob/main/Taiwan_Freeway_PureCause_Final_Colab.ipynb ）。
 3. **簡報檔**：可直接從本手冊各章摘要與 7 張 300 DPI 圖表整理成 10–12 頁投影片。
-4. **3–5 分鐘簡報影片**：本機 `outputs/simple_v1/highwaypredict_tech_explainer_remotion.mp4`（4 分 29 秒，1080p，台灣神經網路女聲＋動態圖表＋同步字幕，完美符合 3–5 分鐘規定）。
+4. **3–5 分鐘簡報影片**：本機 `outputs/simple_v1/Taiwan_Freeway_Blender_3D_Final.mp4`（3 分 13 秒，1080p，Blender 5.3.1 全片 3D 動畫＋大號宋體字卡＋台灣男聲雲哲與同步字幕，符合 3–5 分鐘規定）。
